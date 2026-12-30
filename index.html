@@ -23,17 +23,38 @@ display: flex;
 flex-direction: column;
 align-items: center;
 justify-content: center;
+padding: 20px;
+box-sizing: border-box;
+transition: transform 0.15s ease;
+}
+
+.contenedor.riéndose {
+animation: risaPelotita 0.35s ease-in-out infinite;
+}
+
+@keyframes risaPelotita {
+  0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  25% { transform: translate(-50%, -54%) scale(1.06) rotate(-4deg); }
+  50% { transform: translate(-50%, -47%) scale(0.96) rotate(4deg); }
+  75% { transform: translate(-50%, -53%) scale(1.05) rotate(-3deg); }
+}
+
+#risa-indicador {
+font-size: 28px;
+min-height: 34px;
+margin-bottom: 6px;
 }
 
 #resultado {
-font-size: 24px;
+font-size: 22px;
 font-weight: bold;
-margin-top: 20px;
+margin-top: 16px;
 }
 </style>
 </head>
 <body>
-<div class="contenedor">
+<div class="contenedor" id="pelotita">
+<div id="risa-indicador"></div>
 <h1>SOLO PARA HOMBRES</h1>
 <button onclick="verificar()">Tocar aquí</button>
 <div id="resultado"></div>
@@ -41,10 +62,34 @@ margin-top: 20px;
 
 <script>
 function verificar() {
-document.getElementById("resultado").innerHTML = "Cargando...";
+var pelotita = document.getElementById("pelotita");
+var indicador = document.getElementById("risa-indicador");
+var resultadoEl = document.getElementById("resultado");
+
+pelotita.classList.remove("riéndose");
+indicador.innerHTML = "";
+resultadoEl.innerHTML = "Cargando...";
+
 setTimeout(function() {
-var resultado = Math.random() < 0.5 ? "Eres gay" : "Eres hombre";
-document.getElementById("resultado").innerHTML = resultado;
+var opciones = [
+  { texto: "Eres gay", reir: true },
+  { texto: "Eres hombre", reir: false },
+  { texto: "Eres mujer", reir: false },
+  { texto: "¿Eres lesbiana?", reir: true },
+  { texto: "Acéptalo, eres lesbiana", reir: true },
+  { texto: "Ya sabías que eras gay, acéptalo", reir: true }
+];
+
+var elegido = opciones[Math.floor(Math.random() * opciones.length)];
+resultadoEl.innerHTML = elegido.texto;
+
+if (elegido.reir) {
+  pelotita.classList.add("riéndose");
+  indicador.innerHTML = "😂 jajaja";
+} else {
+  pelotita.classList.remove("riéndose");
+  indicador.innerHTML = "";
+}
 }, 2000);
 }
 </script>
