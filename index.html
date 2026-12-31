@@ -9,6 +9,9 @@ text-align: center;
 background-color: blue;
 margin: 0;
 overflow: hidden;
+user-select: none;
+-webkit-user-select: none;
+touch-action: none;
 }
 
 .contenedor {
@@ -16,10 +19,10 @@ position: absolute;
 top: 50%;
 left: 50%;
 transform: translate(-50%, -50%);
-width: 440px;
-height: 440px;
-max-width: 92vw;
-max-height: 92vw;
+width: 580px;
+height: 580px;
+max-width: 96vw;
+max-height: 96vw;
 border-radius: 50%;
 background-color: #ff0000;
 color: #ffffff;
@@ -27,9 +30,15 @@ display: flex;
 flex-direction: column;
 align-items: center;
 justify-content: center;
-padding: 32px;
+padding: 40px;
 box-sizing: border-box;
-transition: transform 0.25s ease, border-radius 0.5s ease, background-color 0.5s ease;
+transition: border-radius 0.5s ease, background-color 0.35s ease, transform 0.25s ease;
+cursor: grab;
+touch-action: none;
+}
+
+.contenedor:active {
+cursor: grabbing;
 }
 
 .contenedor.riéndose {
@@ -40,6 +49,15 @@ animation: risaPelotita 0.35s ease-in-out infinite;
 animation: latidoTransformado 0.7s ease-in-out infinite;
 border-radius: 28px;
 background-color: #c2185b;
+}
+
+.contenedor.explotando {
+animation: explosion 0.6s ease-out forwards;
+pointer-events: none;
+}
+
+.contenedor.mareado {
+animation: mareoPelota 0.5s ease-in-out infinite;
 }
 
 @keyframes risaPelotita {
@@ -54,35 +72,62 @@ background-color: #c2185b;
   50% { transform: translate(-50%, -50%) scale(1.08); }
 }
 
+@keyframes explosion {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; filter: brightness(1); }
+  35% { transform: translate(-50%, -50%) scale(1.45); opacity: 1; filter: brightness(2.5); }
+  100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; filter: brightness(3); }
+}
+
+@keyframes mareoPelota {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-8deg); }
+  50% { transform: translate(-50%, -50%) rotate(8deg); }
+}
+
 #risa-indicador {
-font-size: 46px;
-min-height: 54px;
-margin-bottom: 10px;
+font-size: 60px;
+min-height: 70px;
+margin-bottom: 12px;
+pointer-events: none;
 }
 
 h1 {
-font-size: 32px;
-margin: 8px 0 18px 0;
-line-height: 1.15;
+font-size: 42px;
+margin: 10px 0 22px 0;
+line-height: 1.12;
+pointer-events: none;
 }
 
 button {
-font-size: 22px;
+font-size: 28px;
 font-weight: bold;
-padding: 12px 26px;
+padding: 16px 34px;
 border: none;
-border-radius: 12px;
+border-radius: 16px;
 background-color: #ffffff;
 color: #ff0000;
 cursor: pointer;
 }
 
 #resultado {
-font-size: 30px;
+font-size: 38px;
 font-weight: bold;
-margin-top: 22px;
+margin-top: 26px;
 line-height: 1.25;
-min-height: 40px;
+min-height: 50px;
+pointer-events: none;
+}
+
+.particula {
+position: fixed;
+border-radius: 50%;
+pointer-events: none;
+z-index: 9999;
+animation: volarParticula 0.9s ease-out forwards;
+}
+
+@keyframes volarParticula {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
 }
 </style>
 </head>
@@ -95,7 +140,30 @@ min-height: 40px;
 </div>
 
 <script>
+var pelotita = document.getElementById("pelotita");
+var indicador = document.getElementById("risa-indicador");
+var resultadoEl = document.getElementById("resultado");
+
 var enTransformacion = false;
+var explotada = false;
+var lanzando = false;
+
+var posX = window.innerWidth / 2;
+var posY = window.innerHeight / 2;
+var velX = 0;
+var velY = 0;
+
+var arrastrando = false;
+var inicioX = 0;
+var inicioY = 0;
+var ultimoX = 0;
+var ultimoY = 0;
+var ultimoTiempo = 0;
+var pressTimer = null;
+var vibrarInterval = null;
+var pressStart = 0;
+var colorInterval = null;
+
 var formasRandom = [
   { emoji: "❤️", texto: "¡Se convirtió en un corazón!", color: "#e91e63", radio: "35%" },
   { emoji: "💘", texto: "Modo romántico activado", color: "#d81b60", radio: "45% 45% 15% 15%" },
@@ -107,17 +175,18 @@ var formasRandom = [
   { emoji: "💋", texto: "Mucho amor en el aire", color: "#ad1457", radio: "50%" }
 ];
 
-function iniciarTransformacionRandom() {
-  if (enTransformacion) return;
-  enTransformacion = true;
+var coloresArcoiris = [
+  "#ff1744", "#f50057", "#d500f9", "#651fff",
+  "#2979ff", "#00e5ff", "#00e676", "#ffea00", "#ff9100"
+];
 
-  var pelotita = document.getElementById("pelotita");
-  var indicador = document.getElementById("risa-indicador");
-  var resultadoEl = document.getElementById("resultado");
+function iniciarTransformacionRandom() {
+  if (enTransformacion || explotada || lanzando || arrastrando) return;
+  enTransformacion = true;
 
   var forma = formasRandom[Math.floor(Math.random() * formasRandom.length)];
 
-  pelotita.classList.remove("riéndose");
+  pelotita.classList.remove("riéndose", "mareado");
   pelotita.classList.add("transformado");
   pelotita.style.backgroundColor = forma.color;
   pelotita.style.borderRadius = forma.radio;
@@ -125,10 +194,12 @@ function iniciarTransformacionRandom() {
   resultadoEl.innerHTML = forma.texto;
 
   setTimeout(function() {
-    pelotita.classList.remove("transformado");
-    pelotita.style.backgroundColor = "";
-    pelotita.style.borderRadius = "";
-    indicador.innerHTML = "";
+    if (!explotada && !lanzando) {
+      pelotita.classList.remove("transformado");
+      pelotita.style.backgroundColor = "";
+      pelotita.style.borderRadius = "";
+      indicador.innerHTML = "";
+    }
     enTransformacion = false;
   }, 2600);
 }
@@ -140,45 +211,251 @@ setInterval(function() {
 }, 5000);
 
 function verificar() {
-var pelotita = document.getElementById("pelotita");
-var indicador = document.getElementById("risa-indicador");
-var resultadoEl = document.getElementById("resultado");
+  if (explotada || lanzando) return;
 
-pelotita.classList.remove("riéndose");
-pelotita.classList.remove("transformado");
-pelotita.style.backgroundColor = "";
-pelotita.style.borderRadius = "";
-enTransformacion = false;
-indicador.innerHTML = "";
-resultadoEl.innerHTML = "Cargando...";
-
-setTimeout(function() {
-var opciones = [
-  { texto: "Eres gay", reir: true },
-  { texto: "Eres hombre", reir: false },
-  { texto: "Eres mujer", reir: false },
-  { texto: "¿Eres lesbiana?", reir: true },
-  { texto: "Acéptalo, eres lesbiana", reir: true },
-  { texto: "Ya sabías que eras gay, acéptalo", reir: true },
-  { texto: "A de seguro no te bañas", reir: true },
-  { texto: "ya vete por qué sugues jugando?", reir: false },
-  { texto: "Eres bisexual", reir: true },
-  { texto: "sigue jugando ya casi entro al sistema", reir: true },
-  { texto: "me aburro", reir: false }
-];
-
-var elegido = opciones[Math.floor(Math.random() * opciones.length)];
-resultadoEl.innerHTML = elegido.texto;
-
-if (elegido.reir) {
-  pelotita.classList.add("riéndose");
-  indicador.innerHTML = "😂 jajaja";
-} else {
-  pelotita.classList.remove("riéndose");
+  pelotita.classList.remove("riéndose", "transformado", "mareado");
+  pelotita.style.backgroundColor = "";
+  pelotita.style.borderRadius = "";
+  enTransformacion = false;
   indicador.innerHTML = "";
+  resultadoEl.innerHTML = "Cargando...";
+
+  setTimeout(function() {
+    if (explotada || lanzando) return;
+    var opciones = [
+      { texto: "Eres gay", reir: true },
+      { texto: "Eres hombre", reir: false },
+      { texto: "Eres mujer", reir: false },
+      { texto: "¿Eres lesbiana?", reir: true },
+      { texto: "Acéptalo, eres lesbiana", reir: true },
+      { texto: "Ya sabías que eras gay, acéptalo", reir: true },
+      { texto: "A de seguro no te bañas", reir: true },
+      { texto: "ya vete por qué sigues jugando?", reir: false },
+      { texto: "Eres bisexual", reir: true },
+      { texto: "sigue jugando ya casi entro al sistema", reir: true },
+      { texto: "me aburro", reir: false }
+    ];
+
+    var elegido = opciones[Math.floor(Math.random() * opciones.length)];
+    resultadoEl.innerHTML = elegido.texto;
+
+    if (elegido.reir) {
+      pelotita.classList.add("riéndose");
+      indicador.innerHTML = "😂 jajaja";
+    } else {
+      pelotita.classList.remove("riéndose");
+      indicador.innerHTML = "";
+    }
+  }, 2000);
 }
-}, 2000);
+
+function detenerPresion() {
+  if (pressTimer) {
+    clearTimeout(pressTimer);
+    pressTimer = null;
+  }
+  if (vibrarInterval) {
+    clearInterval(vibrarInterval);
+    vibrarInterval = null;
+  }
+  if (!explotada && !lanzando) {
+    pelotita.style.transform = "translate(-50%, -50%)";
+  }
 }
+
+function crearExplosion() {
+  var rect = pelotita.getBoundingClientRect();
+  var cx = rect.left + rect.width / 2;
+  var cy = rect.top + rect.height / 2;
+
+  for (var i = 0; i < 36; i++) {
+    var p = document.createElement("div");
+    p.className = "particula";
+    var tam = Math.random() * 26 + 10;
+    p.style.width = tam + "px";
+    p.style.height = tam + "px";
+    p.style.left = cx + "px";
+    p.style.top = cy + "px";
+    p.style.backgroundColor = coloresArcoiris[Math.floor(Math.random() * coloresArcoiris.length)];
+    var ang = Math.random() * Math.PI * 2;
+    var dist = Math.random() * 340 + 80;
+    p.style.setProperty("--tx", Math.cos(ang) * dist + "px");
+    p.style.setProperty("--ty", Math.sin(ang) * dist + "px");
+    document.body.appendChild(p);
+    (function(el) {
+      setTimeout(function() { el.remove(); }, 950);
+    })(p);
+  }
+}
+
+function explotarPelotita() {
+  if (explotada) return;
+  explotada = true;
+  detenerPresion();
+
+  if (navigator.vibrate) {
+    navigator.vibrate([120, 40, 220]);
+  }
+
+  pelotita.classList.remove("riéndose", "transformado", "mareado");
+  indicador.innerHTML = "💥";
+  resultadoEl.innerHTML = "¡BOOM!";
+  pelotita.classList.add("explotando");
+  crearExplosion();
+
+  setTimeout(function() {
+    pelotita.classList.remove("explotando");
+    pelotita.style.backgroundColor = "";
+    pelotita.style.borderRadius = "";
+    pelotita.style.left = "50%";
+    pelotita.style.top = "50%";
+    pelotita.style.transform = "translate(-50%, -50%)";
+    posX = window.innerWidth / 2;
+    posY = window.innerHeight / 2;
+    indicador.innerHTML = "😵‍💫";
+    resultadoEl.innerHTML = "¡Me hiciste explotar!";
+    explotada = false;
+  }, 1900);
+}
+
+function lanzarPelotita(vx, vy) {
+  lanzando = true;
+  enTransformacion = false;
+  pelotita.classList.remove("riéndose", "transformado", "mareado");
+  pelotita.style.transition = "background-color 0.15s ease";
+
+  velX = vx * 18;
+  velY = vy * 18;
+
+  if (Math.hypot(velX, velY) < 12) {
+    velX = (Math.random() - 0.5) * 34;
+    velY = -22 - Math.random() * 14;
+  }
+
+  if (colorInterval) clearInterval(colorInterval);
+  colorInterval = setInterval(function() {
+    var c = coloresArcoiris[Math.floor(Math.random() * coloresArcoiris.length)];
+    pelotita.style.backgroundColor = c;
+  }, 120);
+
+  indicador.innerHTML = "🌪️";
+  resultadoEl.innerHTML = "¡Aaaahhh!";
+
+  function animar() {
+    if (!lanzando || explotada) return;
+
+    posX += velX;
+    posY += velY;
+
+    velX *= 0.985;
+    velY *= 0.985;
+
+    var radio = pelotita.offsetWidth / 2;
+    var minX = Math.min(radio, window.innerWidth / 2);
+    var maxX = Math.max(window.innerWidth - radio, window.innerWidth / 2);
+    var minY = Math.min(radio, window.innerHeight / 2);
+    var maxY = Math.max(window.innerHeight - radio, window.innerHeight / 2);
+
+    if (posX < minX) { posX = minX; velX = Math.abs(velX) * 0.85; }
+    if (posX > maxX) { posX = maxX; velX = -Math.abs(velX) * 0.85; }
+    if (posY < minY) { posY = minY; velY = Math.abs(velY) * 0.85; }
+    if (posY > maxY) { posY = maxY; velY = -Math.abs(velY) * 0.85; }
+
+    pelotita.style.left = posX + "px";
+    pelotita.style.top = posY + "px";
+    pelotita.style.transform = "translate(-50%, -50%)";
+
+    if (Math.hypot(velX, velY) > 1.2) {
+      requestAnimationFrame(animar);
+    } else {
+      lanzando = false;
+      clearInterval(colorInterval);
+      colorInterval = null;
+      pelotita.style.backgroundColor = "#ff0000";
+      pelotita.style.transition = "border-radius 0.5s ease, background-color 0.35s ease, transform 0.25s ease";
+      pelotita.classList.add("mareado");
+      indicador.innerHTML = "😵‍💫";
+      resultadoEl.innerHTML = "ok ok ya basta lo siento";
+    }
+  }
+
+  requestAnimationFrame(animar);
+}
+
+pelotita.addEventListener("pointerdown", function(e) {
+  if (e.target.tagName === "BUTTON" || explotada || lanzando) return;
+
+  arrastrando = true;
+  inicioX = e.clientX;
+  inicioY = e.clientY;
+  ultimoX = e.clientX;
+  ultimoY = e.clientY;
+  ultimoTiempo = Date.now();
+  pressStart = Date.now();
+
+  var rect = pelotita.getBoundingClientRect();
+  posX = rect.left + rect.width / 2;
+  posY = rect.top + rect.height / 2;
+
+  pelotita.classList.remove("riéndose", "transformado", "mareado");
+
+  vibrarInterval = setInterval(function() {
+    var elapsed = Date.now() - pressStart;
+    var intensidad = Math.min(elapsed / 2000, 1) * 14;
+    var rx = (Math.random() - 0.5) * 2 * intensidad;
+    var ry = (Math.random() - 0.5) * 2 * intensidad;
+    var escala = 1 + (elapsed / 2000) * 0.12;
+    pelotita.style.transform = "translate(calc(-50% + " + rx + "px), calc(-50% + " + ry + "px)) scale(" + escala + ")";
+    if (navigator.vibrate && elapsed > 200) {
+      navigator.vibrate(20);
+    }
+  }, 45);
+
+  pressTimer = setTimeout(function() {
+    arrastrando = false;
+    explotarPelotita();
+  }, 2000);
+});
+
+window.addEventListener("pointermove", function(e) {
+  if (!arrastrando || explotada || lanzando) return;
+
+  var dx = e.clientX - inicioX;
+  var dy = e.clientY - inicioY;
+
+  if (Math.hypot(dx, dy) > 14) {
+    detenerPresion();
+    posX += e.clientX - ultimoX;
+    posY += e.clientY - ultimoY;
+    pelotita.style.left = posX + "px";
+    pelotita.style.top = posY + "px";
+    pelotita.style.transform = "translate(-50%, -50%)";
+  }
+
+  velX = (e.clientX - ultimoX) / Math.max(Date.now() - ultimoTiempo, 1);
+  velY = (e.clientY - ultimoY) / Math.max(Date.now() - ultimoTiempo, 1);
+  ultimoX = e.clientX;
+  ultimoY = e.clientY;
+  ultimoTiempo = Date.now();
+});
+
+window.addEventListener("pointerup", function(e) {
+  if (!arrastrando) return;
+  arrastrando = false;
+  detenerPresion();
+
+  var dx = e.clientX - inicioX;
+  var dy = e.clientY - inicioY;
+
+  if (Math.hypot(dx, dy) > 25) {
+    lanzarPelotita(velX, velY);
+  }
+});
+
+window.addEventListener("pointercancel", function() {
+  arrastrando = false;
+  detenerPresion();
+});
 </script>
 </body>
 </html>
