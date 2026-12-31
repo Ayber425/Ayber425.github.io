@@ -73,10 +73,10 @@
     top: 52%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 310px;
-    height: 310px;
-    max-width: 78vw;
-    max-height: 78vw;
+    width: 240px;
+    height: 240px;
+    max-width: 72vw;
+    max-height: 72vw;
     color: #ffffff;
     display: flex;
     flex-direction: column;
@@ -85,7 +85,7 @@
     box-sizing: border-box;
     cursor: grab;
     touch-action: none;
-    will-change: transform;
+    will-change: transform, left, top;
   }
 
   .contenedor:active {
@@ -94,13 +94,13 @@
 
   #cuerpo-svg {
     position: absolute;
-    inset: -38px;
-    width: calc(100% + 76px);
-    height: calc(100% + 76px);
+    inset: -34px;
+    width: calc(100% + 68px);
+    height: calc(100% + 68px);
     overflow: visible;
     pointer-events: none;
     z-index: 1;
-    filter: drop-shadow(0 16px 26px rgba(0,0,0,0.45));
+    filter: drop-shadow(0 14px 22px rgba(0,0,0,0.45));
   }
 
   .contenido-pelota {
@@ -112,7 +112,7 @@
     justify-content: center;
     width: 100%;
     height: 100%;
-    padding: 16px;
+    padding: 12px;
     box-sizing: border-box;
   }
 
@@ -163,37 +163,37 @@
 
   #accesorio-gorro {
     position: absolute;
-    top: -54px;
+    top: -46px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 74px;
+    font-size: 58px;
     pointer-events: none;
     z-index: 8;
-    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.4));
+    filter: drop-shadow(0 5px 7px rgba(0,0,0,0.4));
   }
 
   #zapatitos-svg {
     position: absolute;
-    bottom: -36px;
+    bottom: -30px;
     left: 50%;
     transform: translateX(-50%);
-    width: 190px;
-    height: 62px;
+    width: 152px;
+    height: 50px;
     pointer-events: none;
     z-index: 2;
-    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.4));
+    filter: drop-shadow(0 5px 7px rgba(0,0,0,0.4));
   }
 
   #risa-indicador {
-    font-size: 26px;
-    min-height: 30px;
-    margin-bottom: 2px;
+    font-size: 20px;
+    min-height: 24px;
+    margin-bottom: 1px;
     pointer-events: none;
   }
 
   #cara-svg {
-    width: 175px;
-    height: 92px;
+    width: 142px;
+    height: 74px;
     pointer-events: none;
     overflow: visible;
   }
@@ -209,45 +209,45 @@
   }
 
   #btn-boca {
-    font-size: 15px;
+    font-size: 13px;
     font-weight: bold;
-    padding: 8px 20px;
+    padding: 6px 16px;
     margin-top: 2px;
-    border: 4px solid #6b0000;
-    border-radius: 12px 12px 44px 44px;
+    border: 3px solid #6b0000;
+    border-radius: 10px 10px 38px 38px;
     background: linear-gradient(180deg, #ff99ac 0%, #c9184a 40%, #590d22 100%);
     color: #ffffff;
     cursor: pointer;
     box-shadow: inset 0 4px 0 rgba(255,255,255,0.85), 0 4px 10px rgba(0,0,0,0.3);
     transition: all 0.25s ease;
     text-shadow: 0 2px 4px rgba(0,0,0,0.6);
-    min-width: 130px;
+    min-width: 108px;
   }
 
   #btn-boca:hover { transform: scale(1.06); }
   #btn-boca:active { transform: scale(0.95); }
-  #btn-boca.boca-risa { border-radius: 10px 10px 58px 58px; padding: 11px 28px; transform: scale(1.08); }
-  #btn-boca.boca-sorpresa { border-radius: 50%; padding: 13px 18px; min-width: 68px; }
-  #btn-boca.boca-enojado { border-radius: 30px 30px 10px 10px; padding: 7px 20px; background: #3b0000; }
-  #btn-boca.boca-mareado { border-radius: 24px 10px 24px 10px; transform: rotate(-6deg); }
+  #btn-boca.boca-risa { border-radius: 10px 10px 58px 58px; padding: 9px 22px; transform: scale(1.08); }
+  #btn-boca.boca-sorpresa { border-radius: 50%; padding: 10px 14px; min-width: 56px; }
+  #btn-boca.boca-enojado { border-radius: 26px 26px 9px 9px; padding: 5px 16px; background: #3b0000; }
+  #btn-boca.boca-mareado { border-radius: 20px 9px 20px 9px; transform: rotate(-6deg); }
   #btn-boca.boca-hablando { animation: hablarBoca 0.28s ease-in-out infinite alternate; }
 
   @keyframes hablarBoca {
-    from { transform: scaleY(0.85); border-radius: 16px; }
-    to { transform: scaleY(1.18); border-radius: 14px 14px 40px 40px; }
+    from { transform: scaleY(0.85); border-radius: 14px; }
+    to { transform: scaleY(1.18); border-radius: 12px 12px 34px 34px; }
   }
 
   #resultado {
-    font-size: 16px;
+    font-size: 13px;
     font-weight: bold;
-    margin-top: 10px;
-    line-height: 1.25;
-    min-height: 38px;
-    max-width: 92%;
+    margin-top: 7px;
+    line-height: 1.2;
+    min-height: 30px;
+    max-width: 94%;
     pointer-events: none;
     text-shadow: 0 2px 5px rgba(0,0,0,0.55);
     overflow-y: auto;
-    max-height: 76px;
+    max-height: 58px;
   }
 
   .particula {
@@ -289,7 +289,6 @@
     100% { opacity: 0; }
   }
 
-  /* Armario completo con scroll */
   #panel-armario {
     position: fixed;
     bottom: 12px;
@@ -309,11 +308,7 @@
     text-align: left;
   }
 
-  #panel-armario h3 {
-    margin: 0 0 10px 0;
-    font-size: 17px;
-    text-align: center;
-  }
+  #panel-armario h3 { margin: 0 0 10px 0; font-size: 17px; text-align: center; }
 
   .armario-seccion {
     font-size: 12px;
@@ -324,11 +319,7 @@
     font-weight: bold;
   }
 
-  .armario-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 7px;
-  }
+  .armario-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
 
   .ropa-btn {
     background: rgba(255,255,255,0.1);
@@ -350,42 +341,22 @@
   .ropa-btn:hover { background: rgba(255,255,255,0.2); }
   .ropa-btn.activo { border-color: #ff4081; background: rgba(255,64,129,0.25); }
 
-  .armario-acciones {
-    display: flex;
-    gap: 8px;
-    margin-top: 12px;
-  }
+  .armario-acciones { display: flex; gap: 8px; margin-top: 12px; }
 
   .armario-acciones button {
-    flex: 1;
-    padding: 10px;
-    border: none;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: bold;
-    color: #fff;
-    cursor: pointer;
+    flex: 1; padding: 10px; border: none; border-radius: 12px;
+    font-size: 14px; font-weight: bold; color: #fff; cursor: pointer;
   }
 
   #alerta-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.72);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 5000;
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+    display: none; align-items: center; justify-content: center; z-index: 5000;
   }
 
   #alerta-caja {
     background: linear-gradient(145deg, #1e293b, #0f172a);
-    border: 2px solid #ff4081;
-    border-radius: 22px;
-    padding: 24px 20px;
-    width: 86%;
-    max-width: 320px;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    border: 2px solid #ff4081; border-radius: 22px; padding: 24px 20px;
+    width: 86%; max-width: 320px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.65);
   }
 
   #alerta-icono { font-size: 44px; margin-bottom: 8px; }
@@ -407,7 +378,6 @@
   <div class="contenedor" id="pelotita">
     <div id="accesorio-gorro"></div>
 
-    <!-- Cuerpo SVG deformable por vértices + patrón de tipo de bola -->
     <svg id="cuerpo-svg" viewBox="0 0 386 386" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <clipPath id="clip-pelota">
@@ -451,11 +421,9 @@
       <div id="resultado"></div>
     </div>
 
-    <!-- Zapatitos SVG -->
     <svg id="zapatitos-svg" viewBox="0 0 190 62" xmlns="http://www.w3.org/2000/svg"></svg>
   </div>
 
-  <!-- Armario rediseñado -->
   <div id="panel-armario">
     <h3>👕 Armario de Pelotita</h3>
 
@@ -516,11 +484,41 @@
   var animFrameLanzar = null;
 
   var posX = window.innerWidth / 2;
-  var posY = window.innerHeight / 2;
+  var posY = window.innerHeight * 0.52;
   var velX = 0;
   var velY = 0;
 
-  // --- PLASTILINA POR VÉRTICES (jalar solo desde el rinconcito tocado) ---
+  // Offset del dedo respecto al centro de la pelota (para moverla libremente en OFF)
+  var offsetX = 0;
+  var offsetY = 0;
+
+  // --- LÍMITES ESTRICTOS DENTRO DE LA PANTALLA ---
+  function obtenerLimitesPantalla() {
+    var radioX = pelotita.offsetWidth / 2;
+    var radioY = pelotita.offsetHeight / 2;
+    var margenTop = Math.max(76, radioY + 46); // deja espacio para HUD y sombrero
+    var margenBottom = Math.max(58, radioY + 34); // deja espacio para zapatitos
+    var margenSide = Math.max(48, radioX + 12);
+
+    var minX = Math.min(margenSide, window.innerWidth / 2);
+    var maxX = Math.max(window.innerWidth - margenSide, window.innerWidth / 2);
+    var minY = Math.min(margenTop, window.innerHeight / 2);
+    var maxY = Math.max(window.innerHeight - margenBottom, window.innerHeight / 2);
+
+    return { minX: minX, maxX: maxX, minY: minY, maxY: maxY };
+  }
+
+  function clampEnPantalla() {
+    var lim = obtenerLimitesPantalla();
+    if (posX < lim.minX) posX = lim.minX;
+    if (posX > lim.maxX) posX = lim.maxX;
+    if (posY < lim.minY) posY = lim.minY;
+    if (posY > lim.maxY) posY = lim.maxY;
+    pelotita.style.left = posX + "px";
+    pelotita.style.top = posY + "px";
+  }
+
+  // --- PLASTILINA POR VÉRTICES (más flexible) ---
   var NUM_PUNTOS = 28;
   var CX = 193, CY = 193, RADIO_BASE = 152;
   var vertices = [];
@@ -585,25 +583,26 @@
 
   function moldearDesdeVertice(stepX, stepY) {
     if (indiceAgarre < 0) return;
-    // Escala de pantalla a coordenadas del viewBox (386)
     var svgRect = document.getElementById("cuerpo-svg").getBoundingClientRect();
     var fx = 386 / Math.max(svgRect.width, 1);
     var fy = 386 / Math.max(svgRect.height, 1);
-    var mdx = stepX * fx;
-    var mdy = stepY * fy;
+    var mdx = stepX * fx * 1.35;
+    var mdy = stepY * fy * 1.35;
 
-    // Solo jala el vértice agarrado y muy suavemente sus 2 vecinos inmediatos (línea delgada)
+    // Más flexibilidad: curva suave en 5 vecinos alrededor del punto jalado
     for (var i = 0; i < NUM_PUNTOS; i++) {
       var diff = Math.abs(i - indiceAgarre);
       diff = Math.min(diff, NUM_PUNTOS - diff);
       var peso = 0;
-      if (diff === 0) peso = 1.0;
-      else if (diff === 1) peso = 0.55;
-      else if (diff === 2) peso = 0.2;
+      if (diff === 0) peso = 1.15;
+      else if (diff === 1) peso = 0.85;
+      else if (diff === 2) peso = 0.55;
+      else if (diff === 3) peso = 0.30;
+      else if (diff === 4) peso = 0.12;
 
       if (peso > 0) {
-        vertices[i].dx = Math.max(-140, Math.min(140, vertices[i].dx + mdx * peso));
-        vertices[i].dy = Math.max(-140, Math.min(140, vertices[i].dy + mdy * peso));
+        vertices[i].dx = Math.max(-195, Math.min(195, vertices[i].dx + mdx * peso));
+        vertices[i].dy = Math.max(-195, Math.min(195, vertices[i].dy + mdy * peso));
       }
     }
     renderizarForma();
@@ -613,7 +612,7 @@
     inicializarVertices();
   }
 
-  // --- VESTUARIO (SOMBREROS, TIPOS DE BOLA SVG, COLORES, ZAPATITOS SVG) ---
+  // --- VESTUARIO ---
   var vestuario = {
     gorro: "",
     bola: "clasica",
@@ -769,7 +768,7 @@
   function guardarVestuario() {
     localStorage.setItem("pelot_vestuario", JSON.stringify(vestuario));
     setGesto("risa");
-    resultadoEl.innerHTML = "¡Guardado! Qué facha me pusiste.";
+    resultadoEl.innerHTML = "¡Guardado!";
     setTimeout(function() { setGesto("normal"); }, 1800);
     panelArmario.style.display = "none";
   }
@@ -782,7 +781,7 @@
   var modoGesto = "ninguno";
   var pointerIdActivo = null;
   var inicioX = 0, inicioY = 0, ultimoX = 0, ultimoY = 0, ultimoTiempo = 0;
-  var holdStart = 0, holdDelayTimer = null, vibrarFrame = null, hapticsInterval = null, colorInterval = null;
+  var holdStart = 0, holdDelayTimer = null, vibrarFrame = null, hapticsInterval = null;
 
   var segundosJugados = parseInt(localStorage.getItem("pelot_segundos") || "0", 10);
   var REQ_ARMARIO = 15 * 60;
@@ -831,6 +830,9 @@
   inicializarVertices();
   aplicarVestuario();
   actualizarHUD();
+  clampEnPantalla();
+
+  window.addEventListener("resize", clampEnPantalla);
 
   setInterval(function() {
     if (document.hidden) return;
@@ -870,6 +872,9 @@
   function toggleModoPlastilina() {
     modoPlastilina = !modoPlastilina;
     document.getElementById("btn-plastilina").textContent = modoPlastilina ? "🫠 Moldear: ON" : "🫠 Moldear: OFF";
+    if (!modoPlastilina) {
+      resetearMolde();
+    }
   }
 
   function cancelarHoldYVibracion() {
@@ -895,7 +900,7 @@
         if (modoGesto !== "hold" || explotada || lanzando) return;
         var elapsed = ahora - holdStart;
         if (elapsed >= 1800) { explotarPelotita(); return; }
-        var intensidad = Math.min(elapsed / 1800, 1) * 10;
+        var intensidad = Math.min(elapsed / 1800, 1) * 9;
         var rx = (Math.random() - 0.5) * 2 * intensidad;
         var ry = (Math.random() - 0.5) * 2 * intensidad;
         var escala = 1 + (elapsed / 1800) * 0.12;
@@ -1011,22 +1016,22 @@
     onda.className = "shockwave";
     onda.style.left = cx + "px";
     onda.style.top = cy + "px";
-    onda.style.width = "140px";
-    onda.style.height = "140px";
+    onda.style.width = "120px";
+    onda.style.height = "120px";
     document.body.appendChild(onda);
     setTimeout(function() { onda.remove(); }, 700);
     var particulas = [];
     for (var i = 0; i < 28; i++) {
       var p = document.createElement("div");
       p.className = "particula";
-      var tam = Math.random() * 18 + 7;
+      var tam = Math.random() * 16 + 6;
       p.style.width = tam + "px";
       p.style.height = tam + "px";
       p.style.backgroundColor = coloresArcoiris[Math.floor(Math.random() * coloresArcoiris.length)];
       document.body.appendChild(p);
       var ang = Math.random() * Math.PI * 2;
-      var speed = Math.random() * 11 + 5;
-      particulas.push({ el: p, x: cx, y: cy, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed - 3.5, vida: 1 });
+      var speed = Math.random() * 10 + 4;
+      particulas.push({ el: p, x: cx, y: cy, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed - 3, vida: 1 });
     }
     function moverTodas() {
       var vivas = 0;
@@ -1057,11 +1062,10 @@
     crearExplosion();
     setTimeout(function() {
       pelotita.classList.remove("explotando");
-      pelotita.style.left = "50%";
-      pelotita.style.top = "52%";
-      pelotita.style.transform = "translate(-50%, -50%)";
       posX = window.innerWidth / 2;
       posY = window.innerHeight * 0.52;
+      clampEnPantalla();
+      pelotita.style.transform = "translate(-50%, -50%)";
       indicador.innerHTML = "😵‍💫";
       setGesto("mareado");
       resultadoEl.innerHTML = "¡Me hiciste explotar!";
@@ -1074,35 +1078,32 @@
     if (animFrameLanzar) cancelAnimationFrame(animFrameLanzar);
     lanzando = true;
     pelotita.classList.remove("riéndose", "transformado", "mareado");
-    velX = vx * 20;
-    velY = vy * 20;
-    if (Math.hypot(velX, velY) < 12) {
-      velX = (Math.random() - 0.5) * 34;
-      velY = -22 - Math.random() * 14;
+    velX = vx * 18;
+    velY = vy * 18;
+    if (Math.hypot(velX, velY) < 10) {
+      velX = (Math.random() - 0.5) * 26;
+      velY = -18 - Math.random() * 10;
     }
     indicador.innerHTML = "🌪️";
     setGesto("sorpresa");
     resultadoEl.innerHTML = "¡Aaaahhh!";
     function animar() {
       if (!lanzando || explotada) return;
-      posX += velX; posY += velY; velX *= 0.985; velY *= 0.985;
-      var radio = pelotita.offsetWidth / 2;
-      var minX = Math.min(radio, window.innerWidth / 2);
-      var maxX = Math.max(window.innerWidth - radio, window.innerWidth / 2);
-      var minY = Math.min(radio, window.innerHeight / 2);
-      var maxY = Math.max(window.innerHeight - radio, window.innerHeight / 2);
+      posX += velX; posY += velY; velX *= 0.982; velY *= 0.982;
+      var lim = obtenerLimitesPantalla();
       var sx = 1, sy = 1;
-      if (posX < minX) { posX = minX; velX = Math.abs(velX) * 0.88; sx = 0.78; sy = 1.22; }
-      if (posX > maxX) { posX = maxX; velX = -Math.abs(velX) * 0.88; sx = 0.78; sy = 1.22; }
-      if (posY < minY) { posY = minY; velY = Math.abs(velY) * 0.88; sx = 1.22; sy = 0.78; }
-      if (posY > maxY) { posY = maxY; velY = -Math.abs(velY) * 0.88; sx = 1.22; sy = 0.78; }
+      if (posX < lim.minX) { posX = lim.minX; velX = Math.abs(velX) * 0.85; sx = 0.78; sy = 1.22; }
+      if (posX > lim.maxX) { posX = lim.maxX; velX = -Math.abs(velX) * 0.85; sx = 0.78; sy = 1.22; }
+      if (posY < lim.minY) { posY = lim.minY; velY = Math.abs(velY) * 0.85; sx = 1.22; sy = 0.78; }
+      if (posY > lim.maxY) { posY = lim.maxY; velY = -Math.abs(velY) * 0.85; sx = 1.22; sy = 0.78; }
       pelotita.style.left = posX + "px";
       pelotita.style.top = posY + "px";
       pelotita.style.transform = "translate(-50%, -50%) scale(" + sx + ", " + sy + ")";
-      if (Math.hypot(velX, velY) > 1.2) animFrameLanzar = requestAnimationFrame(animar);
+      if (Math.hypot(velX, velY) > 1.1) animFrameLanzar = requestAnimationFrame(animar);
       else {
         lanzando = false;
         animFrameLanzar = null;
+        clampEnPantalla();
         pelotita.style.transform = "translate(-50%, -50%)";
         pelotita.classList.add("mareado");
         indicador.innerHTML = "😵‍💫";
@@ -1121,11 +1122,17 @@
     ultimoX = e.clientX; ultimoY = e.clientY;
     ultimoTiempo = performance.now();
     indiceAgarre = encontrarVerticeCercano(e.clientX, e.clientY);
+
     var rect = pelotita.getBoundingClientRect();
     posX = rect.left + rect.width / 2;
     posY = rect.top + rect.height / 2;
+    offsetX = e.clientX - posX;
+    offsetY = e.clientY - posY;
+
     pelotita.classList.remove("riéndose", "transformado", "mareado");
-    iniciarHoldExplosion();
+    if (modoPlastilina) {
+      iniciarHoldExplosion();
+    }
   });
 
   window.addEventListener("pointermove", function(e) {
@@ -1134,21 +1141,25 @@
     var dyTotal = e.clientY - inicioY;
     var stepX = e.clientX - ultimoX;
     var stepY = e.clientY - ultimoY;
-    if (modoGesto === "hold" && Math.hypot(dxTotal, dyTotal) > 10) {
+
+    if (modoGesto === "hold" && Math.hypot(dxTotal, dyTotal) > 8) {
       modoGesto = "arrastre";
       cancelarHoldYVibracion();
       setGesto("normal");
     }
+
     if (modoGesto === "arrastre") {
       if (modoPlastilina) {
         moldearDesdeVertice(stepX, stepY);
       } else {
-        posX += stepX; posY += stepY;
-        pelotita.style.left = posX + "px";
-        pelotita.style.top = posY + "px";
+        // Modo OFF: mover libremente a donde pongas el dedo, sin vibrar
+        posX = e.clientX - offsetX;
+        posY = e.clientY - offsetY;
+        clampEnPantalla();
         pelotita.style.transform = "translate(-50%, -50%)";
       }
     }
+
     var ahora = performance.now();
     var dt = Math.max(ahora - ultimoTiempo, 1);
     velX = stepX / dt; velY = stepY / dt;
@@ -1162,20 +1173,22 @@
     var rapidez = Math.hypot(velX, velY);
     modoGesto = "ninguno"; pointerIdActivo = null; indiceAgarre = -1;
     cancelarHoldYVibracion();
+    clampEnPantalla();
+
     if (fueArrastre) {
       if (modoPlastilina) {
-        if (rapidez > 0.75) lanzarPelotita(velX, velY);
+        if (rapidez > 0.85) lanzarPelotita(velX, velY);
         else setGesto("normal");
       } else {
-        if (Math.hypot(dx, dy) > 20) lanzarPelotita(velX, velY);
+        if (rapidez > 1.15 && Math.hypot(dx, dy) > 35) lanzarPelotita(velX, velY);
         else setGesto("normal");
       }
     } else setGesto("normal");
   });
 
-  window.addEventListener("pointercancel", function() { modoGesto = "ninguno"; pointerIdActivo = null; indiceAgarre = -1; cancelarHoldYVibracion(); setGesto("normal"); });
-  window.addEventListener("blur", function() { modoGesto = "ninguno"; pointerIdActivo = null; indiceAgarre = -1; cancelarHoldYVibracion(); setGesto("normal"); });
-  document.addEventListener("visibilitychange", function() { if (document.hidden) { modoGesto = "ninguno"; pointerIdActivo = null; indiceAgarre = -1; cancelarHoldYVibracion(); setGesto("normal"); } });
+  window.addEventListener("pointercancel", function() { modoGesto = "ninguno"; pointerIdActivo = null; indiceAgarre = -1; cancelarHoldYVibracion(); clampEnPantalla(); setGesto("normal"); });
+  window.addEventListener("blur", function() { modoGesto = "ninguno"; pointerIdActivo = null; indiceAgarre = -1; cancelarHoldYVibracion(); clampEnPantalla(); setGesto("normal"); });
+  document.addEventListener("visibilitychange", function() { if (document.hidden) { modoGesto = "ninguno"; pointerIdActivo = null; indiceAgarre = -1; cancelarHoldYVibracion(); clampEnPantalla(); setGesto("normal"); } });
 </script>
 </body>
 </html>
