@@ -21,36 +21,37 @@
 
   #hud {
     position: fixed;
-    top: 12px;
+    top: 10px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     z-index: 1000;
     background: rgba(0, 0, 0, 0.55);
-    padding: 8px 14px;
-    border-radius: 18px;
+    padding: 6px 12px;
+    border-radius: 16px;
     border: 1px solid rgba(255,255,255,0.18);
+    max-width: 95vw;
   }
 
   .hud-timer {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
-    padding: 6px 12px;
+    padding: 5px 10px;
     background: rgba(255,255,255,0.12);
-    border-radius: 12px;
+    border-radius: 10px;
     letter-spacing: 0.5px;
   }
 
   .hud-btn {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
-    padding: 8px 14px;
+    padding: 7px 12px;
     border: none;
-    border-radius: 12px;
+    border-radius: 11px;
     cursor: pointer;
     transition: transform 0.15s ease, background 0.2s ease;
     color: #fff;
@@ -69,38 +70,54 @@
 
   .contenedor {
     position: absolute;
-    top: 50%;
+    top: 52%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 460px;
-    height: 460px;
-    max-width: 90vw;
-    max-height: 90vw;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ff5252, #e60000 60%, #990000);
-    box-shadow:
-      inset -18px -22px 35px rgba(0,0,0,0.35),
-      inset 14px 16px 28px rgba(255,255,255,0.35),
-      0 22px 45px rgba(0,0,0,0.45);
+    width: 310px;
+    height: 310px;
+    max-width: 78vw;
+    max-height: 78vw;
     color: #ffffff;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 28px;
     box-sizing: border-box;
-    transition: background 0.35s ease;
     cursor: grab;
     touch-action: none;
-    will-change: transform, border-radius;
+    will-change: transform;
   }
 
   .contenedor:active {
     cursor: grabbing;
   }
 
+  #cuerpo-svg {
+    position: absolute;
+    inset: -38px;
+    width: calc(100% + 76px);
+    height: calc(100% + 76px);
+    overflow: visible;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 16px 26px rgba(0,0,0,0.45));
+  }
+
+  .contenido-pelota {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+
   .contenedor.riéndose {
-    animation: risaPelotita 0.35s ease-in-out infinite;
+    animation: risaPelotita 0.62s ease-in-out infinite;
   }
 
   .contenedor.transformado {
@@ -113,14 +130,14 @@
   }
 
   .contenedor.mareado {
-    animation: mareoPelota 0.5s ease-in-out infinite;
+    animation: mareoPelota 0.55s ease-in-out infinite;
   }
 
   @keyframes risaPelotita {
     0%, 100% { transform: translate(-50%, -50%) scale(1, 1) rotate(0deg); }
-    25% { transform: translate(-50%, -54%) scale(1.06, 0.94) rotate(-4deg); }
-    50% { transform: translate(-50%, -47%) scale(0.95, 1.07) rotate(4deg); }
-    75% { transform: translate(-50%, -53%) scale(1.05, 0.95) rotate(-3deg); }
+    25% { transform: translate(-50%, -52%) scale(1.03, 0.97) rotate(-2deg); }
+    50% { transform: translate(-50%, -48.5%) scale(0.98, 1.03) rotate(2deg); }
+    75% { transform: translate(-50%, -51.5%) scale(1.02, 0.98) rotate(-1.5deg); }
   }
 
   @keyframes latidoTransformado {
@@ -135,8 +152,8 @@
   }
 
   @keyframes mareoPelota {
-    0%, 100% { transform: translate(-50%, -50%) rotate(-8deg); }
-    50% { transform: translate(-50%, -50%) rotate(8deg); }
+    0%, 100% { transform: translate(-50%, -50%) rotate(-6deg); }
+    50% { transform: translate(-50%, -50%) rotate(6deg); }
   }
 
   @keyframes parpadeo {
@@ -146,46 +163,37 @@
 
   #accesorio-gorro {
     position: absolute;
-    top: -58px;
+    top: -54px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 92px;
+    font-size: 74px;
     pointer-events: none;
-    z-index: 5;
+    z-index: 8;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.4));
   }
 
-  #accesorio-lentes {
+  #zapatitos-svg {
     position: absolute;
-    top: 32%;
+    bottom: -36px;
     left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 96px;
+    transform: translateX(-50%);
+    width: 190px;
+    height: 62px;
     pointer-events: none;
-    z-index: 6;
-    display: none;
-  }
-
-  #accesorio-bigote {
-    position: absolute;
-    top: 52%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 62px;
-    pointer-events: none;
-    z-index: 6;
-    display: none;
+    z-index: 2;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.4));
   }
 
   #risa-indicador {
-    font-size: 38px;
-    min-height: 44px;
+    font-size: 26px;
+    min-height: 30px;
     margin-bottom: 2px;
     pointer-events: none;
   }
 
   #cara-svg {
-    width: 240px;
-    height: 130px;
+    width: 175px;
+    height: 92px;
     pointer-events: none;
     overflow: visible;
   }
@@ -201,72 +209,45 @@
   }
 
   #btn-boca {
-    font-size: 20px;
+    font-size: 15px;
     font-weight: bold;
-    padding: 12px 30px;
+    padding: 8px 20px;
     margin-top: 2px;
-    border: 5px solid #6b0000;
-    border-radius: 14px 14px 52px 52px;
+    border: 4px solid #6b0000;
+    border-radius: 12px 12px 44px 44px;
     background: linear-gradient(180deg, #ff99ac 0%, #c9184a 40%, #590d22 100%);
     color: #ffffff;
     cursor: pointer;
-    box-shadow: inset 0 6px 0 rgba(255,255,255,0.85), 0 6px 14px rgba(0,0,0,0.3);
+    box-shadow: inset 0 4px 0 rgba(255,255,255,0.85), 0 4px 10px rgba(0,0,0,0.3);
     transition: all 0.25s ease;
     text-shadow: 0 2px 4px rgba(0,0,0,0.6);
-    min-width: 170px;
+    min-width: 130px;
   }
 
-  #btn-boca:hover {
-    transform: scale(1.06);
-  }
-
-  #btn-boca:active {
-    transform: scale(0.95);
-  }
-
-  #btn-boca.boca-risa {
-    border-radius: 10px 10px 70px 70px;
-    padding: 16px 38px;
-    transform: scale(1.1);
-  }
-
-  #btn-boca.boca-sorpresa {
-    border-radius: 50%;
-    padding: 18px 24px;
-    min-width: 90px;
-  }
-
-  #btn-boca.boca-enojado {
-    border-radius: 36px 36px 12px 12px;
-    padding: 10px 28px;
-    background: #3b0000;
-  }
-
-  #btn-boca.boca-mareado {
-    border-radius: 28px 12px 28px 12px;
-    transform: rotate(-6deg);
-  }
-
-  #btn-boca.boca-hablando {
-    animation: hablarBoca 0.28s ease-in-out infinite alternate;
-  }
+  #btn-boca:hover { transform: scale(1.06); }
+  #btn-boca:active { transform: scale(0.95); }
+  #btn-boca.boca-risa { border-radius: 10px 10px 58px 58px; padding: 11px 28px; transform: scale(1.08); }
+  #btn-boca.boca-sorpresa { border-radius: 50%; padding: 13px 18px; min-width: 68px; }
+  #btn-boca.boca-enojado { border-radius: 30px 30px 10px 10px; padding: 7px 20px; background: #3b0000; }
+  #btn-boca.boca-mareado { border-radius: 24px 10px 24px 10px; transform: rotate(-6deg); }
+  #btn-boca.boca-hablando { animation: hablarBoca 0.28s ease-in-out infinite alternate; }
 
   @keyframes hablarBoca {
-    from { transform: scaleY(0.85); border-radius: 18px; }
-    to { transform: scaleY(1.18); border-radius: 16px 16px 46px 46px; }
+    from { transform: scaleY(0.85); border-radius: 16px; }
+    to { transform: scaleY(1.18); border-radius: 14px 14px 40px 40px; }
   }
 
   #resultado {
-    font-size: 22px;
+    font-size: 16px;
     font-weight: bold;
-    margin-top: 16px;
-    line-height: 1.3;
-    min-height: 54px;
+    margin-top: 10px;
+    line-height: 1.25;
+    min-height: 38px;
     max-width: 92%;
     pointer-events: none;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    text-shadow: 0 2px 5px rgba(0,0,0,0.55);
     overflow-y: auto;
-    max-height: 115px;
+    max-height: 76px;
   }
 
   .particula {
@@ -308,46 +289,82 @@
     100% { opacity: 0; }
   }
 
+  /* Armario completo con scroll */
   #panel-armario {
     position: fixed;
-    bottom: 20px;
+    bottom: 12px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.96);
-    border: 2px solid rgba(255,255,255,0.2);
+    background: rgba(15, 23, 42, 0.97);
+    border: 2px solid rgba(255,255,255,0.22);
     border-radius: 20px;
-    padding: 16px;
+    padding: 14px;
     z-index: 2000;
     display: none;
-    width: 90%;
-    max-width: 440px;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+    width: 92%;
+    max-width: 420px;
+    max-height: 62vh;
+    overflow-y: auto;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.65);
+    text-align: left;
   }
 
   #panel-armario h3 {
     margin: 0 0 10px 0;
-    font-size: 18px;
+    font-size: 17px;
+    text-align: center;
+  }
+
+  .armario-seccion {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #93c5fd;
+    margin: 10px 0 6px 0;
+    font-weight: bold;
   }
 
   .armario-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: 7px;
   }
 
   .ropa-btn {
-    background: rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.1);
     border: 2px solid transparent;
-    border-radius: 12px;
-    padding: 8px;
-    font-size: 24px;
+    border-radius: 11px;
+    padding: 7px 4px;
+    font-size: 12px;
+    font-weight: bold;
     cursor: pointer;
     color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
   }
 
-  .ropa-btn:hover {
-    background: rgba(255,255,255,0.24);
+  .ropa-btn .icono-big { font-size: 22px; }
+  .ropa-btn:hover { background: rgba(255,255,255,0.2); }
+  .ropa-btn.activo { border-color: #ff4081; background: rgba(255,64,129,0.25); }
+
+  .armario-acciones {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .armario-acciones button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
   }
 
   #alerta-overlay {
@@ -363,43 +380,18 @@
   #alerta-caja {
     background: linear-gradient(145deg, #1e293b, #0f172a);
     border: 2px solid #ff4081;
-    border-radius: 24px;
-    padding: 26px 22px;
+    border-radius: 22px;
+    padding: 24px 20px;
     width: 86%;
-    max-width: 340px;
+    max-width: 320px;
     text-align: center;
     box-shadow: 0 20px 50px rgba(0,0,0,0.65);
   }
 
-  #alerta-icono {
-    font-size: 48px;
-    margin-bottom: 8px;
-  }
-
-  #alerta-titulo {
-    font-size: 20px;
-    font-weight: bold;
-    margin: 0 0 10px 0;
-    color: #ff80ab;
-  }
-
-  #alerta-mensaje {
-    font-size: 16px;
-    line-height: 1.45;
-    margin: 0 0 18px 0;
-    color: #f1f5f9;
-  }
-
-  #alerta-btn {
-    background: #ff4081;
-    color: #fff;
-    border: none;
-    border-radius: 14px;
-    padding: 10px 26px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-  }
+  #alerta-icono { font-size: 44px; margin-bottom: 8px; }
+  #alerta-titulo { font-size: 19px; font-weight: bold; margin: 0 0 10px 0; color: #ff80ab; }
+  #alerta-mensaje { font-size: 15px; line-height: 1.45; margin: 0 0 18px 0; color: #f1f5f9; }
+  #alerta-btn { background: #ff4081; color: #fff; border: none; border-radius: 14px; padding: 10px 24px; font-size: 15px; font-weight: bold; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -414,58 +406,75 @@
 
   <div class="contenedor" id="pelotita">
     <div id="accesorio-gorro"></div>
-    <div id="accesorio-lentes"></div>
-    <div id="accesorio-bigote"></div>
 
-    <div id="risa-indicador"></div>
-
-    <svg id="cara-svg" viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg">
-      <path id="ceja-izq" class="ceja" d="M 40 28 Q 68 16 96 28" stroke="#1a1a1a" stroke-width="10" stroke-linecap="round" fill="none"/>
-      <path id="ceja-der" class="ceja" d="M 144 28 Q 172 16 200 28" stroke="#1a1a1a" stroke-width="10" stroke-linecap="round" fill="none"/>
-
-      <ellipse cx="38" cy="100" rx="18" ry="10" fill="#ff9eb5" opacity="0.75"/>
-      <ellipse cx="202" cy="100" rx="18" ry="10" fill="#ff9eb5" opacity="0.75"/>
-
-      <g id="ojos-grupo">
-        <g>
-          <circle cx="72" cy="70" r="32" fill="#1a1a1a"/>
-          <circle cx="72" cy="70" r="28" fill="#0d0d0d"/>
-          <ellipse cx="62" cy="57" rx="11" ry="13" fill="#ffffff" transform="rotate(-18 62 57)"/>
-          <circle cx="84" cy="82" r="6.5" fill="#ffffff"/>
-        </g>
-        <g>
-          <circle cx="168" cy="70" r="32" fill="#1a1a1a"/>
-          <circle cx="168" cy="70" r="28" fill="#0d0d0d"/>
-          <ellipse cx="158" cy="57" rx="11" ry="13" fill="#ffffff" transform="rotate(-18 158 57)"/>
-          <circle cx="180" cy="82" r="6.5" fill="#ffffff"/>
-        </g>
-      </g>
+    <!-- Cuerpo SVG deformable por vértices + patrón de tipo de bola -->
+    <svg id="cuerpo-svg" viewBox="0 0 386 386" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="clip-pelota">
+          <path id="clip-path-pelota" d=""/>
+        </clipPath>
+        <radialGradient id="grad-clasica" cx="35%" cy="30%" r="70%">
+          <stop id="stop-c1" offset="0%" stop-color="#ff5252"/>
+          <stop id="stop-c2" offset="60%" stop-color="#e60000"/>
+          <stop id="stop-c3" offset="100%" stop-color="#990000"/>
+        </radialGradient>
+      </defs>
+      <path id="cuerpo-path" d="" fill="url(#grad-clasica)"/>
+      <g id="patron-bola" clip-path="url(#clip-pelota)"></g>
     </svg>
 
-    <button id="btn-boca" onclick="verificar()">Tocar aquí</button>
+    <div class="contenido-pelota">
+      <div id="risa-indicador"></div>
 
-    <div id="resultado"></div>
+      <svg id="cara-svg" viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg">
+        <path id="ceja-izq" class="ceja" d="M 40 28 Q 68 16 96 28" stroke="#1a1a1a" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <path id="ceja-der" class="ceja" d="M 144 28 Q 172 16 200 28" stroke="#1a1a1a" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <ellipse cx="38" cy="100" rx="18" ry="10" fill="#ff9eb5" opacity="0.75"/>
+        <ellipse cx="202" cy="100" rx="18" ry="10" fill="#ff9eb5" opacity="0.75"/>
+        <g id="ojos-grupo">
+          <g>
+            <circle cx="72" cy="70" r="32" fill="#1a1a1a"/>
+            <circle cx="72" cy="70" r="28" fill="#0d0d0d"/>
+            <ellipse cx="62" cy="57" rx="11" ry="13" fill="#ffffff" transform="rotate(-18 62 57)"/>
+            <circle cx="84" cy="82" r="6.5" fill="#ffffff"/>
+          </g>
+          <g>
+            <circle cx="168" cy="70" r="32" fill="#1a1a1a"/>
+            <circle cx="168" cy="70" r="28" fill="#0d0d0d"/>
+            <ellipse cx="158" cy="57" rx="11" ry="13" fill="#ffffff" transform="rotate(-18 158 57)"/>
+            <circle cx="180" cy="82" r="6.5" fill="#ffffff"/>
+          </g>
+        </g>
+      </svg>
+
+      <button id="btn-boca" onclick="verificar()">Tocar aquí</button>
+      <div id="resultado"></div>
+    </div>
+
+    <!-- Zapatitos SVG -->
+    <svg id="zapatitos-svg" viewBox="0 0 190 62" xmlns="http://www.w3.org/2000/svg"></svg>
   </div>
 
+  <!-- Armario rediseñado -->
   <div id="panel-armario">
     <h3>👕 Armario de Pelotita</h3>
-    <div class="armario-grid">
-      <button class="ropa-btn" onclick="ponerRopa('gorro', '')">🚫</button>
-      <button class="ropa-btn" onclick="ponerRopa('gorro', '🎩')">🎩</button>
-      <button class="ropa-btn" onclick="ponerRopa('gorro', '👑')">👑</button>
-      <button class="ropa-btn" onclick="ponerRopa('gorro', '🧢')">🧢</button>
-      <button class="ropa-btn" onclick="ponerRopa('lentes', '')">🚫</button>
-      <button class="ropa-btn" onclick="ponerRopa('lentes', '😎')">😎</button>
-      <button class="ropa-btn" onclick="ponerRopa('lentes', '🤓')">🤓</button>
-      <button class="ropa-btn" onclick="ponerRopa('bigote', '🥸')">🥸</button>
+
+    <div class="armario-seccion">Sombreros</div>
+    <div class="armario-grid" id="grid-sombreros"></div>
+
+    <div class="armario-seccion">Tipo de Bola (SVG)</div>
+    <div class="armario-grid" id="grid-bolas"></div>
+
+    <div class="armario-seccion">Color (Bola Clásica)</div>
+    <div class="armario-grid" id="grid-colores"></div>
+
+    <div class="armario-seccion">Zapatitos (SVG)</div>
+    <div class="armario-grid" id="grid-zapatos"></div>
+
+    <div class="armario-acciones">
+      <button style="background:#16a34a;" onclick="guardarVestuario()">💾 Guardar</button>
+      <button style="background:#dc2626;" onclick="cerrarArmario()">✖ Salir</button>
     </div>
-    <div class="armario-grid">
-      <button class="ropa-btn" onclick="cambiarColorPelota('#e60000', '#990000')" style="background:#e60000;"></button>
-      <button class="ropa-btn" onclick="cambiarColorPelota('#8e24aa', '#4a148c')" style="background:#8e24aa;"></button>
-      <button class="ropa-btn" onclick="cambiarColorPelota('#00c853', '#1b5e20')" style="background:#00c853;"></button>
-      <button class="ropa-btn" onclick="cambiarColorPelota('#ff9100', '#e65100')" style="background:#ff9100;"></button>
-    </div>
-    <button class="hud-btn" style="width:100%;" onclick="abrirArmario()">Cerrar Armario</button>
   </div>
 
   <div id="alerta-overlay" onclick="cerrarAlerta(event)">
@@ -484,6 +493,12 @@
   var btnBoca = document.getElementById("btn-boca");
   var cejaIzq = document.getElementById("ceja-izq");
   var cejaDer = document.getElementById("ceja-der");
+
+  var cuerpoPath = document.getElementById("cuerpo-path");
+  var clipPathPelota = document.getElementById("clip-path-pelota");
+  var patronBola = document.getElementById("patron-bola");
+  var zapatitosSvg = document.getElementById("zapatitos-svg");
+  var gorroEl = document.getElementById("accesorio-gorro");
 
   var tiempoDisplay = document.getElementById("tiempo-display");
   var btnArmario = document.getElementById("btn-armario");
@@ -505,31 +520,269 @@
   var velX = 0;
   var velY = 0;
 
-  // Estado persistente de moldeado tipo plastilina
-  var molde = {
-    tl: 50, tr: 50, br: 50, bl: 50,
-    scaleX: 1, scaleY: 1,
-    estiradoX: 0, estiradoY: 0,
-    activo: false
+  // --- PLASTILINA POR VÉRTICES (jalar solo desde el rinconcito tocado) ---
+  var NUM_PUNTOS = 28;
+  var CX = 193, CY = 193, RADIO_BASE = 152;
+  var vertices = [];
+  var indiceAgarre = -1;
+
+  function inicializarVertices() {
+    vertices = [];
+    for (var i = 0; i < NUM_PUNTOS; i++) {
+      var ang = (i / NUM_PUNTOS) * Math.PI * 2;
+      vertices.push({
+        baseX: CX + Math.cos(ang) * RADIO_BASE,
+        baseY: CY + Math.sin(ang) * RADIO_BASE,
+        dx: 0,
+        dy: 0
+      });
+    }
+    renderizarForma();
+  }
+
+  function generarPathSuave() {
+    var pts = vertices.map(function(v) {
+      return { x: v.baseX + v.dx, y: v.baseY + v.dy };
+    });
+    var d = "";
+    for (var i = 0; i < pts.length; i++) {
+      var p0 = pts[i];
+      var p1 = pts[(i + 1) % pts.length];
+      var mx = (p0.x + p1.x) / 2;
+      var my = (p0.y + p1.y) / 2;
+      if (i === 0) {
+        var prev = pts[pts.length - 1];
+        d += "M " + ((prev.x + p0.x) / 2).toFixed(1) + " " + ((prev.y + p0.y) / 2).toFixed(1) + " ";
+      }
+      d += "Q " + p0.x.toFixed(1) + " " + p0.y.toFixed(1) + " " + mx.toFixed(1) + " " + my.toFixed(1) + " ";
+    }
+    return d + "Z";
+  }
+
+  function renderizarForma() {
+    var d = generarPathSuave();
+    cuerpoPath.setAttribute("d", d);
+    clipPathPelota.setAttribute("d", d);
+  }
+
+  function encontrarVerticeCercano(clientX, clientY) {
+    var svgRect = document.getElementById("cuerpo-svg").getBoundingClientRect();
+    var sx = ((clientX - svgRect.left) / svgRect.width) * 386;
+    var sy = ((clientY - svgRect.top) / svgRect.height) * 386;
+    var mejorIdx = -1;
+    var mejorDist = Infinity;
+    for (var i = 0; i < vertices.length; i++) {
+      var vx = vertices[i].baseX + vertices[i].dx;
+      var vy = vertices[i].baseY + vertices[i].dy;
+      var dist = Math.hypot(sx - vx, sy - vy);
+      if (dist < mejorDist) {
+        mejorDist = dist;
+        mejorIdx = i;
+      }
+    }
+    return mejorIdx;
+  }
+
+  function moldearDesdeVertice(stepX, stepY) {
+    if (indiceAgarre < 0) return;
+    // Escala de pantalla a coordenadas del viewBox (386)
+    var svgRect = document.getElementById("cuerpo-svg").getBoundingClientRect();
+    var fx = 386 / Math.max(svgRect.width, 1);
+    var fy = 386 / Math.max(svgRect.height, 1);
+    var mdx = stepX * fx;
+    var mdy = stepY * fy;
+
+    // Solo jala el vértice agarrado y muy suavemente sus 2 vecinos inmediatos (línea delgada)
+    for (var i = 0; i < NUM_PUNTOS; i++) {
+      var diff = Math.abs(i - indiceAgarre);
+      diff = Math.min(diff, NUM_PUNTOS - diff);
+      var peso = 0;
+      if (diff === 0) peso = 1.0;
+      else if (diff === 1) peso = 0.55;
+      else if (diff === 2) peso = 0.2;
+
+      if (peso > 0) {
+        vertices[i].dx = Math.max(-140, Math.min(140, vertices[i].dx + mdx * peso));
+        vertices[i].dy = Math.max(-140, Math.min(140, vertices[i].dy + mdy * peso));
+      }
+    }
+    renderizarForma();
+  }
+
+  function resetearMolde() {
+    inicializarVertices();
+  }
+
+  // --- VESTUARIO (SOMBREROS, TIPOS DE BOLA SVG, COLORES, ZAPATITOS SVG) ---
+  var vestuario = {
+    gorro: "",
+    bola: "clasica",
+    color1: "#ff5252",
+    color2: "#e60000",
+    color3: "#990000",
+    zapato: "ninguno"
   };
 
-  // Estado de interacción separado: "ninguno" | "hold" | "arrastre"
+  try {
+    var guardado = JSON.parse(localStorage.getItem("pelot_vestuario") || "null");
+    if (guardado) Object.assign(vestuario, guardado);
+  } catch (e) {}
+
+  var SOMBREROS = ["", "🎩", "👑", "🧢", "🤠", "🎓", "⛑️", "👒", "🪖", "🎅", "🧙", "🏴‍☠️"];
+
+  var BOLAS = [
+    { id: "clasica", nombre: "Clásica", icono: "🔴" },
+    { id: "futbol", nombre: "Fútbol", icono: "⚽" },
+    { id: "basquet", nombre: "Básquet", icono: "🏀" },
+    { id: "beisbol", nombre: "Béisbol", icono: "⚾" },
+    { id: "tenis", nombre: "Tenis", icono: "🎾" },
+    { id: "voley", nombre: "Vóley", icono: "🏐" },
+    { id: "rugby", nombre: "Rugby", icono: "🏈" },
+    { id: "billar", nombre: "Billar 8", icono: "🎱" }
+  ];
+
+  var COLORES = [
+    { c1: "#ff5252", c2: "#e60000", c3: "#990000" },
+    { c1: "#ba68c8", c2: "#8e24aa", c3: "#4a148c" },
+    { c1: "#69f0ae", c2: "#00c853", c3: "#1b5e20" },
+    { c1: "#ffd54f", c2: "#ff9100", c3: "#e65100" },
+    { c1: "#4fc3f7", c2: "#0288d1", c3: "#01579b" },
+    { c1: "#ff80ab", c2: "#e91e63", c3: "#880e4f" },
+    { c1: "#cfd8dc", c2: "#607d8b", c3: "#263238" },
+    { c1: "#a1887f", c2: "#6d4c41", c3: "#3e2723" }
+  ];
+
+  var ZAPATOS = [
+    { id: "ninguno", nombre: "Sin", svg: "" },
+    {
+      id: "rojos", nombre: "Deport.",
+      svg: '<g><path d="M22,38 Q18,16 38,16 L54,16 Q60,32 76,34 Q82,36 80,46 L22,46 Z" fill="#e53935" stroke="#111" stroke-width="3"/><rect x="20" y="42" width="62" height="8" rx="4" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M40,22 L52,22 M43,29 L55,29" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>' +
+           '<g transform="translate(190,0) scale(-1,1)"><path d="M22,38 Q18,16 38,16 L54,16 Q60,32 76,34 Q82,36 80,46 L22,46 Z" fill="#e53935" stroke="#111" stroke-width="3"/><rect x="20" y="42" width="62" height="8" rx="4" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M40,22 L52,22 M43,29 L55,29" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>'
+    },
+    {
+      id: "azules", nombre: "Urbanos",
+      svg: '<g><path d="M20,38 Q18,18 40,18 L56,18 Q62,30 78,34 Q84,38 80,48 L20,48 Z" fill="#1e88e5" stroke="#0d47a1" stroke-width="3"/><rect x="18" y="43" width="64" height="9" rx="4" fill="#e3f2fd" stroke="#0d47a1" stroke-width="2.5"/><circle cx="48" cy="30" r="4" fill="#ffeb3b"/></g>' +
+           '<g transform="translate(190,0) scale(-1,1)"><path d="M20,38 Q18,18 40,18 L56,18 Q62,30 78,34 Q84,38 80,48 L20,48 Z" fill="#1e88e5" stroke="#0d47a1" stroke-width="3"/><rect x="18" y="43" width="64" height="9" rx="4" fill="#e3f2fd" stroke="#0d47a1" stroke-width="2.5"/><circle cx="48" cy="30" r="4" fill="#ffeb3b"/></g>'
+    },
+    {
+      id: "botas", nombre: "Botas",
+      svg: '<g><path d="M26,42 L26,8 Q42,6 56,8 L56,28 Q74,30 80,40 L80,48 L22,48 Z" fill="#6d4c41" stroke="#3e2723" stroke-width="3"/><rect x="20" y="44" width="62" height="8" rx="3" fill="#3e2723"/></g>' +
+           '<g transform="translate(190,0) scale(-1,1)"><path d="M26,42 L26,8 Q42,6 56,8 L56,28 Q74,30 80,40 L80,48 L22,48 Z" fill="#6d4c41" stroke="#3e2723" stroke-width="3"/><rect x="20" y="44" width="62" height="8" rx="3" fill="#3e2723"/></g>'
+    }
+  ];
+
+  function aplicarVestuario() {
+    gorroEl.textContent = vestuario.gorro || "";
+
+    document.getElementById("stop-c1").setAttribute("stop-color", vestuario.color1);
+    document.getElementById("stop-c2").setAttribute("stop-color", vestuario.color2);
+    document.getElementById("stop-c3").setAttribute("stop-color", vestuario.color3);
+
+    var p = "";
+    cuerpoPath.setAttribute("fill", "url(#grad-clasica)");
+
+    if (vestuario.bola === "futbol") {
+      cuerpoPath.setAttribute("fill", "#f8fafc");
+      p = '<polygon points="193,148 223,170 212,206 174,206 163,170" fill="#111827"/>' +
+          '<polygon points="193,50 220,70 205,96 181,96 166,70" fill="#111827"/>' +
+          '<polygon points="72,140 100,155 96,190 66,196 52,165" fill="#111827"/>' +
+          '<polygon points="314,140 334,165 320,196 290,190 286,155" fill="#111827"/>' +
+          '<polygon points="116,280 144,295 140,326 110,330 96,304" fill="#111827"/>' +
+          '<polygon points="270,280 290,304 276,330 246,326 242,295" fill="#111827"/>' +
+          '<path d="M193,148 L193,96 M223,170 L286,155 M163,170 L100,155 M174,206 L144,295 M212,206 L242,295" stroke="#111827" stroke-width="5"/>';
+    } else if (vestuario.bola === "basquet") {
+      cuerpoPath.setAttribute("fill", "#ea580c");
+      p = '<path d="M40,193 L346,193 M193,40 L193,346" stroke="#1f2937" stroke-width="7" fill="none"/>' +
+          '<path d="M85,78 Q193,193 85,308 M301,78 Q193,193 301,308" stroke="#1f2937" stroke-width="7" fill="none"/>';
+    } else if (vestuario.bola === "beisbol") {
+      cuerpoPath.setAttribute("fill", "#f9fafb");
+      p = '<path d="M115,52 Q170,193 115,334" stroke="#dc2626" stroke-width="6" stroke-dasharray="14 10" fill="none"/>' +
+          '<path d="M271,52 Q216,193 271,334" stroke="#dc2626" stroke-width="6" stroke-dasharray="14 10" fill="none"/>';
+    } else if (vestuario.bola === "tenis") {
+      cuerpoPath.setAttribute("fill", "#a3e635");
+      p = '<path d="M100,48 Q185,193 100,338" stroke="#ffffff" stroke-width="10" fill="none"/>' +
+          '<path d="M286,48 Q201,193 286,338" stroke="#ffffff" stroke-width="10" fill="none"/>';
+    } else if (vestuario.bola === "voley") {
+      cuerpoPath.setAttribute("fill", "#f8fafc");
+      p = '<path d="M193,40 Q120,193 193,346 M193,40 Q266,193 193,346" stroke="#2563eb" stroke-width="8" fill="none"/>' +
+          '<path d="M40,193 Q193,120 346,193 M40,193 Q193,266 346,193" stroke="#eab308" stroke-width="8" fill="none"/>';
+    } else if (vestuario.bola === "rugby") {
+      cuerpoPath.setAttribute("fill", "#78350f");
+      p = '<path d="M145,105 L241,105 M193,75 L193,135" stroke="#fff" stroke-width="7" stroke-linecap="round"/>' +
+          '<path d="M170,88 L170,122 M216,88 L216,122" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' +
+          '<ellipse cx="193" cy="193" rx="140" ry="42" stroke="#451a03" stroke-width="5" fill="none" opacity="0.4"/>';
+    } else if (vestuario.bola === "billar") {
+      cuerpoPath.setAttribute("fill", "#111827");
+      p = '<circle cx="193" cy="106" r="40" fill="#ffffff"/>' +
+          '<text x="193" y="121" text-anchor="middle" font-size="44" font-weight="bold" fill="#111827">8</text>';
+    }
+    patronBola.innerHTML = p;
+
+    var zap = ZAPATOS.find(function(z) { return z.id === vestuario.zapato; }) || ZAPATOS[0];
+    zapatitosSvg.innerHTML = zap.svg;
+    actualizarActivosArmario();
+  }
+
+  function construirArmarioUI() {
+    var gs = document.getElementById("grid-sombreros");
+    gs.innerHTML = SOMBREROS.map(function(s) {
+      return '<button class="ropa-btn" data-g="' + s + '" onclick="vestuario.gorro=\'' + s + '\';aplicarVestuario()"><span class="icono-big">' + (s || '🚫') + '</span></button>';
+    }).join("");
+
+    var gb = document.getElementById("grid-bolas");
+    gb.innerHTML = BOLAS.map(function(b) {
+      return '<button class="ropa-btn" data-b="' + b.id + '" onclick="vestuario.bola=\'' + b.id + '\';aplicarVestuario()"><span class="icono-big">' + b.icono + '</span><span>' + b.nombre + '</span></button>';
+    }).join("");
+
+    var gc = document.getElementById("grid-colores");
+    gc.innerHTML = COLORES.map(function(c, i) {
+      return '<button class="ropa-btn" style="background:' + c.c2 + ';height:36px;" onclick="setColorBola(' + i + ')"></button>';
+    }).join("");
+
+    var gz = document.getElementById("grid-zapatos");
+    gz.innerHTML = ZAPATOS.map(function(z) {
+      return '<button class="ropa-btn" data-z="' + z.id + '" onclick="vestuario.zapato=\'' + z.id + '\';aplicarVestuario()"><span>' + (z.id === "ninguno" ? "🚫 " : "👟 ") + z.nombre + '</span></button>';
+    }).join("");
+  }
+
+  function setColorBola(i) {
+    var c = COLORES[i];
+    vestuario.bola = "clasica";
+    vestuario.color1 = c.c1;
+    vestuario.color2 = c.c2;
+    vestuario.color3 = c.c3;
+    aplicarVestuario();
+  }
+
+  function actualizarActivosArmario() {
+    document.querySelectorAll("[data-g]").forEach(function(el) {
+      el.classList.toggle("activo", el.getAttribute("data-g") === vestuario.gorro);
+    });
+    document.querySelectorAll("[data-b]").forEach(function(el) {
+      el.classList.toggle("activo", el.getAttribute("data-b") === vestuario.bola);
+    });
+    document.querySelectorAll("[data-z]").forEach(function(el) {
+      el.classList.toggle("activo", el.getAttribute("data-z") === vestuario.zapato);
+    });
+  }
+
+  function guardarVestuario() {
+    localStorage.setItem("pelot_vestuario", JSON.stringify(vestuario));
+    setGesto("risa");
+    resultadoEl.innerHTML = "¡Guardado! Qué facha me pusiste.";
+    setTimeout(function() { setGesto("normal"); }, 1800);
+    panelArmario.style.display = "none";
+  }
+
+  function cerrarArmario() {
+    panelArmario.style.display = "none";
+  }
+
+  // --- ESTADO Y TIEMPO ---
   var modoGesto = "ninguno";
   var pointerIdActivo = null;
-  var inicioX = 0;
-  var inicioY = 0;
-  var ultimoX = 0;
-  var ultimoY = 0;
-  var ultimoTiempo = 0;
-  var holdStart = 0;
-  var holdDelayTimer = null;
-  var vibrarFrame = null;
-  var hapticsInterval = null;
-  var colorInterval = null;
-
-  var colorBase1 = "#ff5252";
-  var colorBase2 = "#e60000";
-  var colorBase3 = "#990000";
+  var inicioX = 0, inicioY = 0, ultimoX = 0, ultimoY = 0, ultimoTiempo = 0;
+  var holdStart = 0, holdDelayTimer = null, vibrarFrame = null, hapticsInterval = null, colorInterval = null;
 
   var segundosJugados = parseInt(localStorage.getItem("pelot_segundos") || "0", 10);
   var REQ_ARMARIO = 15 * 60;
@@ -560,25 +813,25 @@
 
   function actualizarHUD() {
     tiempoDisplay.textContent = "⏱️ " + formatearTiempo(segundosJugados);
-
     if (segundosJugados >= REQ_ARMARIO) {
       btnArmario.classList.remove("bloqueado");
       btnArmario.textContent = "👕 Armario";
     } else {
-      var faltaA = Math.ceil((REQ_ARMARIO - segundosJugados) / 60);
-      btnArmario.textContent = "🔒 Armario (" + faltaA + "m)";
+      btnArmario.textContent = "🔒 Armario (" + Math.ceil((REQ_ARMARIO - segundosJugados) / 60) + "m)";
     }
-
     if (segundosJugados >= REQ_ANECDOTAS) {
       btnAnecdotas.classList.remove("bloqueado");
       btnAnecdotas.textContent = "📖 Anécdotas";
     } else {
-      var faltaN = Math.ceil((REQ_ANECDOTAS - segundosJugados) / 60);
-      btnAnecdotas.textContent = "🔒 Anécdotas (" + faltaN + "m)";
+      btnAnecdotas.textContent = "🔒 Anécdotas (" + Math.ceil((REQ_ANECDOTAS - segundosJugados) / 60) + "m)";
     }
   }
 
+  construirArmarioUI();
+  inicializarVertices();
+  aplicarVestuario();
   actualizarHUD();
+
   setInterval(function() {
     if (document.hidden) return;
     segundosJugados++;
@@ -588,7 +841,6 @@
 
   function setGesto(gesto) {
     btnBoca.classList.remove("boca-risa", "boca-sorpresa", "boca-enojado", "boca-mareado", "boca-hablando");
-
     if (gesto === "normal") {
       cejaIzq.style.transform = "rotate(0deg) translateY(0)";
       cejaDer.style.transform = "rotate(0deg) translateY(0)";
@@ -615,112 +867,41 @@
     }
   }
 
-  function aplicarMoldeVisual() {
-    var br = molde.tl.toFixed(0) + "% " + molde.tr.toFixed(0) + "% " +
-             molde.br.toFixed(0) + "% " + molde.bl.toFixed(0) + "% / " +
-             (100 - molde.tl).toFixed(0) + "% " + (100 - molde.tr).toFixed(0) + "% " +
-             (100 - molde.br).toFixed(0) + "% " + (100 - molde.bl).toFixed(0) + "%";
-    pelotita.style.borderRadius = br;
-    pelotita.style.transform =
-      "translate(calc(-50% + " + molde.estiradoX.toFixed(1) + "px), calc(-50% + " + molde.estiradoY.toFixed(1) + "px)) " +
-      "scale(" + molde.scaleX.toFixed(3) + ", " + molde.scaleY.toFixed(3) + ")";
-  }
-
-  function resetearMolde() {
-    molde = { tl: 50, tr: 50, br: 50, bl: 50, scaleX: 1, scaleY: 1, estiradoX: 0, estiradoY: 0, activo: false };
-    pelotita.style.borderRadius = "50%";
-    pelotita.style.transform = "translate(-50%, -50%)";
-  }
-
   function toggleModoPlastilina() {
     modoPlastilina = !modoPlastilina;
     document.getElementById("btn-plastilina").textContent = modoPlastilina ? "🫠 Moldear: ON" : "🫠 Moldear: OFF";
-    if (!modoPlastilina) {
-      resetearMolde();
-    }
-  }
-
-  function moldearPlastilinaDelta(dx, dy) {
-    molde.activo = true;
-    molde.estiradoX = Math.max(-95, Math.min(95, molde.estiradoX + dx * 0.4));
-    molde.estiradoY = Math.max(-95, Math.min(95, molde.estiradoY + dy * 0.4));
-    molde.scaleX = Math.max(0.72, Math.min(1.4, molde.scaleX - dy * 0.0018 + dx * 0.0016));
-    molde.scaleY = Math.max(0.72, Math.min(1.4, molde.scaleY + dy * 0.0020 - dx * 0.0014));
-
-    if (dy > 0) {
-      molde.bl = Math.min(82, molde.bl + dy * 0.3);
-      molde.br = Math.min(82, molde.br + dy * 0.3);
-    } else if (dy < 0) {
-      molde.tl = Math.min(82, molde.tl + Math.abs(dy) * 0.3);
-      molde.tr = Math.min(82, molde.tr + Math.abs(dy) * 0.3);
-    }
-    if (dx > 0) {
-      molde.tr = Math.min(82, molde.tr + dx * 0.25);
-      molde.br = Math.min(82, molde.br + dx * 0.25);
-    } else if (dx < 0) {
-      molde.tl = Math.min(82, molde.tl + Math.abs(dx) * 0.25);
-      molde.bl = Math.min(82, molde.bl + Math.abs(dx) * 0.25);
-    }
-
-    aplicarMoldeVisual();
   }
 
   function cancelarHoldYVibracion() {
-    if (holdDelayTimer) {
-      clearTimeout(holdDelayTimer);
-      holdDelayTimer = null;
-    }
-    if (vibrarFrame) {
-      cancelAnimationFrame(vibrarFrame);
-      vibrarFrame = null;
-    }
-    if (hapticsInterval) {
-      clearInterval(hapticsInterval);
-      hapticsInterval = null;
-    }
-    if (navigator.vibrate) {
-      try { navigator.vibrate(0); } catch (e) {}
-    }
+    if (holdDelayTimer) { clearTimeout(holdDelayTimer); holdDelayTimer = null; }
+    if (vibrarFrame) { cancelAnimationFrame(vibrarFrame); vibrarFrame = null; }
+    if (hapticsInterval) { clearInterval(hapticsInterval); hapticsInterval = null; }
+    if (navigator.vibrate) { try { navigator.vibrate(0); } catch (e) {} }
+    if (!explotada && !lanzando) pelotita.style.transform = "translate(-50%, -50%)";
   }
 
   function iniciarHoldExplosion() {
     cancelarHoldYVibracion();
     if (explotada || lanzando || hayModalAbierto()) return;
-
-    // Pequeña espera de 180ms para NO vibrar cuando apenas empiezas a deslizar
     holdDelayTimer = setTimeout(function() {
       if (modoGesto !== "hold" || explotada || lanzando || document.hidden) return;
-
       holdStart = performance.now();
       setGesto("enojado");
-
       hapticsInterval = setInterval(function() {
-        if (modoGesto !== "hold" || explotada || lanzando || document.hidden) {
-          cancelarHoldYVibracion();
-          return;
-        }
-        if (navigator.vibrate) {
-          try { navigator.vibrate(18); } catch (e) {}
-        }
+        if (modoGesto !== "hold" || explotada || lanzando || document.hidden) { cancelarHoldYVibracion(); return; }
+        if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
       }, 150);
-
       function pasoVibracion(ahora) {
         if (modoGesto !== "hold" || explotada || lanzando) return;
         var elapsed = ahora - holdStart;
-        if (elapsed >= 1800) {
-          explotarPelotita();
-          return;
-        }
-        var intensidad = Math.min(elapsed / 1800, 1) * 11;
+        if (elapsed >= 1800) { explotarPelotita(); return; }
+        var intensidad = Math.min(elapsed / 1800, 1) * 10;
         var rx = (Math.random() - 0.5) * 2 * intensidad;
         var ry = (Math.random() - 0.5) * 2 * intensidad;
         var escala = 1 + (elapsed / 1800) * 0.12;
-        pelotita.style.transform =
-          "translate(calc(-50% + " + (molde.estiradoX + rx).toFixed(1) + "px), calc(-50% + " + (molde.estiradoY + ry).toFixed(1) + "px)) " +
-          "scale(" + (molde.scaleX * escala).toFixed(3) + ", " + (molde.scaleY * escala).toFixed(3) + ")";
+        pelotita.style.transform = "translate(calc(-50% + " + rx.toFixed(1) + "px), calc(-50% + " + ry.toFixed(1) + "px)) scale(" + escala.toFixed(3) + ")";
         vibrarFrame = requestAnimationFrame(pasoVibracion);
       }
-
       vibrarFrame = requestAnimationFrame(pasoVibracion);
     }, 180);
   }
@@ -730,35 +911,11 @@
     if (segundosJugados < REQ_ARMARIO) {
       var falta = Math.ceil((REQ_ARMARIO - segundosJugados) / 60);
       setGesto("enojado");
-      mostrarAlerta(
-        "👕 Armario bloqueado",
-        "Debes jugar durante 15 minutos para desbloquear el armario de ropas. Te faltan aproximadamente " + falta + " min."
-      );
-      setTimeout(() => setGesto("normal"), 2000);
+      mostrarAlerta("👕 Armario bloqueado", "Debes jugar durante 15 minutos para desbloquear el armario de ropas. Te faltan aproximadamente " + falta + " min.");
+      setTimeout(function() { setGesto("normal"); }, 2000);
       return;
     }
     panelArmario.style.display = panelArmario.style.display === "block" ? "none" : "block";
-  }
-
-  function ponerRopa(tipo, emoji) {
-    var el = document.getElementById("accesorio-" + tipo);
-    if (!emoji) {
-      el.style.display = "none";
-      el.textContent = "";
-    } else {
-      el.style.display = "block";
-      el.textContent = emoji;
-    }
-    setGesto("risa");
-    resultadoEl.innerHTML = "¡Oye, qué bien me queda esto!";
-    setTimeout(() => setGesto("normal"), 1800);
-  }
-
-  function cambiarColorPelota(c1, c2) {
-    colorBase1 = c1;
-    colorBase2 = c1;
-    colorBase3 = c2;
-    pelotita.style.background = "radial-gradient(circle at 35% 30%, " + c1 + ", " + c2 + ")";
   }
 
   var anecdotas = [
@@ -789,11 +946,8 @@
     if (segundosJugados < REQ_ANECDOTAS) {
       var falta = Math.ceil((REQ_ANECDOTAS - segundosJugados) / 60);
       setGesto("enojado");
-      mostrarAlerta(
-        "📖 Modo Anécdotas bloqueado",
-        "Debes jugar durante 30 minutos para desbloquear el modo anécdotas. Te faltan aproximadamente " + falta + " min."
-      );
-      setTimeout(() => setGesto("normal"), 2000);
+      mostrarAlerta("📖 Modo Anécdotas bloqueado", "Debes jugar durante 30 minutos para desbloquear el modo anécdotas. Te faltan aproximadamente " + falta + " min.");
+      setTimeout(function() { setGesto("normal"); }, 2000);
       return;
     }
     var a = anecdotas[Math.floor(Math.random() * anecdotas.length)];
@@ -801,72 +955,16 @@
     indicador.innerHTML = "🗣️";
     setGesto("hablando");
     resultadoEl.innerHTML = a;
-    setTimeout(() => {
-      indicador.innerHTML = "";
-      setGesto("normal");
-    }, 6500);
+    setTimeout(function() { indicador.innerHTML = ""; setGesto("normal"); }, 6500);
   }
 
-  var formasRandom = [
-    { emoji: "❤️", texto: "¡Se convirtió en un corazón!", color: "#e91e63", radio: "35%", gesto: "risa" },
-    { emoji: "💘", texto: "Modo romántico activado", color: "#d81b60", radio: "45% 45% 15% 15%", gesto: "sorpresa" },
-    { emoji: "⚽", texto: "Modo fútbol de machos", color: "#1b5e20", radio: "50%", gesto: "enojado" },
-    { emoji: "🍺", texto: "Una helada entre patas", color: "#ef6c00", radio: "18px", gesto: "risa" },
-    { emoji: "💪", texto: "Pura fuerza y gimnasio", color: "#37474f", radio: "24px", gesto: "enojado" },
-    { emoji: "🌹", texto: "Un detalle de amor", color: "#880e4f", radio: "40% 10% 40% 10%", gesto: "normal" },
-    { emoji: "🏍️", texto: "Ruta en moto con los panas", color: "#263238", radio: "14px", gesto: "sorpresa" },
-    { emoji: "💋", texto: "Mucho amor en el aire", color: "#ad1457", radio: "50%", gesto: "risa" }
-  ];
-
-  var coloresArcoiris = [
-    "#ff1744", "#f50057", "#d500f9", "#651fff",
-    "#2979ff", "#00e5ff", "#00e676", "#ffea00", "#ff9100"
-  ];
-
-  function iniciarTransformacionRandom() {
-    if (enTransformacion || explotada || lanzando || modoGesto !== "ninguno" || hayModalAbierto()) return;
-    enTransformacion = true;
-
-    var forma = formasRandom[Math.floor(Math.random() * formasRandom.length)];
-
-    pelotita.classList.remove("riéndose", "mareado");
-    pelotita.classList.add("transformado");
-    pelotita.style.background = forma.color;
-    pelotita.style.borderRadius = forma.radio;
-    indicador.innerHTML = forma.emoji;
-    resultadoEl.innerHTML = forma.texto;
-    setGesto(forma.gesto);
-
-    setTimeout(function() {
-      if (!explotada && !lanzando && modoGesto === "ninguno") {
-        pelotita.classList.remove("transformado");
-        pelotita.style.background = "radial-gradient(circle at 35% 30%, " + colorBase1 + ", " + colorBase2 + " 60%, " + colorBase3 + ")";
-        if (molde.activo && modoPlastilina) {
-          aplicarMoldeVisual();
-        } else {
-          pelotita.style.borderRadius = "50%";
-        }
-        indicador.innerHTML = "";
-        setGesto("normal");
-      }
-      enTransformacion = false;
-    }, 2600);
-  }
-
-  setInterval(function() {
-    if (!document.hidden && Math.random() < 0.35) {
-      iniciarTransformacionRandom();
-    }
-  }, 5500);
+  var coloresArcoiris = ["#ff1744", "#f50057", "#d500f9", "#651fff", "#2979ff", "#00e5ff", "#00e676", "#ffea00", "#ff9100"];
 
   function verificar() {
     cancelarHoldYVibracion();
     modoGesto = "ninguno";
     if (explotada || lanzando) return;
-
-    resetearMolde();
     pelotita.classList.remove("riéndose", "transformado", "mareado");
-    pelotita.style.background = "radial-gradient(circle at 35% 30%, " + colorBase1 + ", " + colorBase2 + " 60%, " + colorBase3 + ")";
     enTransformacion = false;
     indicador.innerHTML = "🤔";
     setGesto("sorpresa");
@@ -887,10 +985,8 @@
         { texto: "sigue jugando ya casi entro al sistema", reir: true },
         { texto: "me aburro", reir: false }
       ];
-
       var elegido = opciones[Math.floor(Math.random() * opciones.length)];
       resultadoEl.innerHTML = elegido.texto;
-
       if (elegido.reir) {
         pelotita.classList.add("riéndose");
         indicador.innerHTML = "😂 jajaja";
@@ -907,59 +1003,39 @@
     var rect = pelotita.getBoundingClientRect();
     var cx = rect.left + rect.width / 2;
     var cy = rect.top + rect.height / 2;
-
     var flash = document.createElement("div");
     flash.className = "flash-pantalla";
     document.body.appendChild(flash);
-    setTimeout(() => flash.remove(), 420);
-
+    setTimeout(function() { flash.remove(); }, 420);
     var onda = document.createElement("div");
     onda.className = "shockwave";
     onda.style.left = cx + "px";
     onda.style.top = cy + "px";
-    onda.style.width = "180px";
-    onda.style.height = "180px";
+    onda.style.width = "140px";
+    onda.style.height = "140px";
     document.body.appendChild(onda);
-    setTimeout(() => onda.remove(), 700);
-
+    setTimeout(function() { onda.remove(); }, 700);
     var particulas = [];
     for (var i = 0; i < 28; i++) {
       var p = document.createElement("div");
       p.className = "particula";
-      var tam = Math.random() * 20 + 8;
+      var tam = Math.random() * 18 + 7;
       p.style.width = tam + "px";
       p.style.height = tam + "px";
       p.style.backgroundColor = coloresArcoiris[Math.floor(Math.random() * coloresArcoiris.length)];
       document.body.appendChild(p);
-
       var ang = Math.random() * Math.PI * 2;
-      var speed = Math.random() * 12 + 5;
-      particulas.push({
-        el: p,
-        x: cx,
-        y: cy,
-        vx: Math.cos(ang) * speed,
-        vy: Math.sin(ang) * speed - 3.5,
-        vida: 1
-      });
+      var speed = Math.random() * 11 + 5;
+      particulas.push({ el: p, x: cx, y: cy, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed - 3.5, vida: 1 });
     }
-
     function moverTodas() {
       var vivas = 0;
       for (var i = 0; i < particulas.length; i++) {
         var pt = particulas[i];
         if (pt.vida <= 0) continue;
-        pt.x += pt.vx;
-        pt.y += pt.vy;
-        pt.vy += 0.35;
-        pt.vida -= 0.025;
-        if (pt.vida <= 0) {
-          pt.el.remove();
-        } else {
-          vivas++;
-          pt.el.style.opacity = pt.vida.toFixed(2);
-          pt.el.style.transform = "translate3d(" + pt.x.toFixed(1) + "px," + pt.y.toFixed(1) + "px,0) scale(" + pt.vida.toFixed(2) + ")";
-        }
+        pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.35; pt.vida -= 0.025;
+        if (pt.vida <= 0) pt.el.remove();
+        else { vivas++; pt.el.style.opacity = pt.vida.toFixed(2); pt.el.style.transform = "translate3d(" + pt.x.toFixed(1) + "px," + pt.y.toFixed(1) + "px,0) scale(" + pt.vida.toFixed(2) + ")"; }
       }
       if (vivas > 0) requestAnimationFrame(moverTodas);
     }
@@ -972,27 +1048,20 @@
     modoGesto = "ninguno";
     cancelarHoldYVibracion();
     resetearMolde();
-
-    if (navigator.vibrate) {
-      try { navigator.vibrate([120, 40, 180]); } catch (e) {}
-    }
-
+    if (navigator.vibrate) { try { navigator.vibrate([120, 40, 180]); } catch (e) {} }
     pelotita.classList.remove("riéndose", "transformado", "mareado");
     indicador.innerHTML = "💥";
     resultadoEl.innerHTML = "¡BOOM!";
     setGesto("sorpresa");
     pelotita.classList.add("explotando");
     crearExplosion();
-
     setTimeout(function() {
       pelotita.classList.remove("explotando");
-      pelotita.style.background = "radial-gradient(circle at 35% 30%, " + colorBase1 + ", " + colorBase2 + " 60%, " + colorBase3 + ")";
-      pelotita.style.borderRadius = "50%";
       pelotita.style.left = "50%";
-      pelotita.style.top = "50%";
+      pelotita.style.top = "52%";
       pelotita.style.transform = "translate(-50%, -50%)";
       posX = window.innerWidth / 2;
-      posY = window.innerHeight / 2;
+      posY = window.innerHeight * 0.52;
       indicador.innerHTML = "😵‍💫";
       setGesto("mareado");
       resultadoEl.innerHTML = "¡Me hiciste explotar!";
@@ -1003,198 +1072,110 @@
   function lanzarPelotita(vx, vy) {
     cancelarHoldYVibracion();
     if (animFrameLanzar) cancelAnimationFrame(animFrameLanzar);
-
     lanzando = true;
-    enTransformacion = false;
     pelotita.classList.remove("riéndose", "transformado", "mareado");
-    pelotita.style.transition = "background 0.15s ease";
-
     velX = vx * 20;
     velY = vy * 20;
-
     if (Math.hypot(velX, velY) < 12) {
       velX = (Math.random() - 0.5) * 34;
       velY = -22 - Math.random() * 14;
     }
-
-    if (colorInterval) clearInterval(colorInterval);
-    colorInterval = setInterval(function() {
-      var c = coloresArcoiris[Math.floor(Math.random() * coloresArcoiris.length)];
-      pelotita.style.background = c;
-    }, 140);
-
     indicador.innerHTML = "🌪️";
     setGesto("sorpresa");
     resultadoEl.innerHTML = "¡Aaaahhh!";
-
     function animar() {
       if (!lanzando || explotada) return;
-
-      posX += velX;
-      posY += velY;
-
-      velX *= 0.985;
-      velY *= 0.985;
-
+      posX += velX; posY += velY; velX *= 0.985; velY *= 0.985;
       var radio = pelotita.offsetWidth / 2;
       var minX = Math.min(radio, window.innerWidth / 2);
       var maxX = Math.max(window.innerWidth - radio, window.innerWidth / 2);
       var minY = Math.min(radio, window.innerHeight / 2);
       var maxY = Math.max(window.innerHeight - radio, window.innerHeight / 2);
-
-      var scaleX = 1, scaleY = 1;
-
-      if (posX < minX) { posX = minX; velX = Math.abs(velX) * 0.88; scaleX = 0.78; scaleY = 1.22; }
-      if (posX > maxX) { posX = maxX; velX = -Math.abs(velX) * 0.88; scaleX = 0.78; scaleY = 1.22; }
-      if (posY < minY) { posY = minY; velY = Math.abs(velY) * 0.88; scaleX = 1.22; scaleY = 0.78; }
-      if (posY > maxY) { posY = maxY; velY = -Math.abs(velY) * 0.88; scaleX = 1.22; scaleY = 0.78; }
-
+      var sx = 1, sy = 1;
+      if (posX < minX) { posX = minX; velX = Math.abs(velX) * 0.88; sx = 0.78; sy = 1.22; }
+      if (posX > maxX) { posX = maxX; velX = -Math.abs(velX) * 0.88; sx = 0.78; sy = 1.22; }
+      if (posY < minY) { posY = minY; velY = Math.abs(velY) * 0.88; sx = 1.22; sy = 0.78; }
+      if (posY > maxY) { posY = maxY; velY = -Math.abs(velY) * 0.88; sx = 1.22; sy = 0.78; }
       pelotita.style.left = posX + "px";
       pelotita.style.top = posY + "px";
-      pelotita.style.transform =
-        "translate(-50%, -50%) scale(" + (molde.scaleX * scaleX).toFixed(3) + ", " + (molde.scaleY * scaleY).toFixed(3) + ")";
-
-      if (Math.hypot(velX, velY) > 1.2) {
-        animFrameLanzar = requestAnimationFrame(animar);
-      } else {
+      pelotita.style.transform = "translate(-50%, -50%) scale(" + sx + ", " + sy + ")";
+      if (Math.hypot(velX, velY) > 1.2) animFrameLanzar = requestAnimationFrame(animar);
+      else {
         lanzando = false;
         animFrameLanzar = null;
-        if (colorInterval) {
-          clearInterval(colorInterval);
-          colorInterval = null;
-        }
-        pelotita.style.background = "radial-gradient(circle at 35% 30%, " + colorBase1 + ", " + colorBase2 + " 60%, " + colorBase3 + ")";
-        pelotita.style.transition = "background 0.35s ease";
+        pelotita.style.transform = "translate(-50%, -50%)";
         pelotita.classList.add("mareado");
         indicador.innerHTML = "😵‍💫";
         setGesto("mareado");
         resultadoEl.innerHTML = "ok ok ya basta lo siento";
-        if (molde.activo && modoPlastilina) {
-          aplicarMoldeVisual();
-        } else {
-          pelotita.style.borderRadius = "50%";
-        }
       }
     }
-
     animFrameLanzar = requestAnimationFrame(animar);
   }
 
-  // EVENTOS DE DEDO / MOUSE: separación total entre "hold" (explotar) y "arrastre" (moldear / aventar)
   pelotita.addEventListener("pointerdown", function(e) {
     if (e.target.tagName === "BUTTON" || explotada || lanzando || hayModalAbierto()) return;
-
     pointerIdActivo = e.pointerId;
     modoGesto = "hold";
-    inicioX = e.clientX;
-    inicioY = e.clientY;
-    ultimoX = e.clientX;
-    ultimoY = e.clientY;
+    inicioX = e.clientX; inicioY = e.clientY;
+    ultimoX = e.clientX; ultimoY = e.clientY;
     ultimoTiempo = performance.now();
-
+    indiceAgarre = encontrarVerticeCercano(e.clientX, e.clientY);
     var rect = pelotita.getBoundingClientRect();
     posX = rect.left + rect.width / 2;
     posY = rect.top + rect.height / 2;
-
     pelotita.classList.remove("riéndose", "transformado", "mareado");
     iniciarHoldExplosion();
   });
 
   window.addEventListener("pointermove", function(e) {
     if (pointerIdActivo !== e.pointerId || modoGesto === "ninguno" || explotada || lanzando) return;
-
     var dxTotal = e.clientX - inicioX;
     var dyTotal = e.clientY - inicioY;
     var stepX = e.clientX - ultimoX;
     var stepY = e.clientY - ultimoY;
-
-    // Si el dedo se mueve más de 10px, ya NO es hold: es arrastre (moldear o mover/aventar)
     if (modoGesto === "hold" && Math.hypot(dxTotal, dyTotal) > 10) {
       modoGesto = "arrastre";
       cancelarHoldYVibracion();
       setGesto("normal");
     }
-
     if (modoGesto === "arrastre") {
       if (modoPlastilina) {
-        moldearPlastilinaDelta(stepX, stepY);
+        moldearDesdeVertice(stepX, stepY);
       } else {
-        posX += stepX;
-        posY += stepY;
+        posX += stepX; posY += stepY;
         pelotita.style.left = posX + "px";
         pelotita.style.top = posY + "px";
         pelotita.style.transform = "translate(-50%, -50%)";
       }
     }
-
     var ahora = performance.now();
     var dt = Math.max(ahora - ultimoTiempo, 1);
-    velX = stepX / dt;
-    velY = stepY / dt;
-    ultimoX = e.clientX;
-    ultimoY = e.clientY;
-    ultimoTiempo = ahora;
+    velX = stepX / dt; velY = stepY / dt;
+    ultimoX = e.clientX; ultimoY = e.clientY; ultimoTiempo = ahora;
   });
 
   window.addEventListener("pointerup", function(e) {
     if (pointerIdActivo !== e.pointerId || modoGesto === "ninguno") return;
-
     var fueArrastre = (modoGesto === "arrastre");
-    var dx = e.clientX - inicioX;
-    var dy = e.clientY - inicioY;
+    var dx = e.clientX - inicioX, dy = e.clientY - inicioY;
     var rapidez = Math.hypot(velX, velY);
-
-    modoGesto = "ninguno";
-    pointerIdActivo = null;
+    modoGesto = "ninguno"; pointerIdActivo = null; indiceAgarre = -1;
     cancelarHoldYVibracion();
-
     if (fueArrastre) {
-      // Con Moldear ON: solo se lanza si das un empujón rápido; si no, queda moldeada ahí
       if (modoPlastilina) {
-        if (rapidez > 0.65) {
-          lanzarPelotita(velX, velY);
-        } else {
-          aplicarMoldeVisual();
-          setGesto("normal");
-        }
+        if (rapidez > 0.75) lanzarPelotita(velX, velY);
+        else setGesto("normal");
       } else {
-        // Con Moldear OFF: siempre que arrastres y sueltes se lanza y rebota
-        if (Math.hypot(dx, dy) > 20) {
-          lanzarPelotita(velX, velY);
-        } else {
-          setGesto("normal");
-        }
+        if (Math.hypot(dx, dy) > 20) lanzarPelotita(velX, velY);
+        else setGesto("normal");
       }
-    } else {
-      if (molde.activo && modoPlastilina) {
-        aplicarMoldeVisual();
-      }
-      setGesto("normal");
-    }
+    } else setGesto("normal");
   });
 
-  window.addEventListener("pointercancel", function() {
-    modoGesto = "ninguno";
-    pointerIdActivo = null;
-    cancelarHoldYVibracion();
-    setGesto("normal");
-  });
-
-  window.addEventListener("blur", function() {
-    modoGesto = "ninguno";
-    pointerIdActivo = null;
-    cancelarHoldYVibracion();
-    setGesto("normal");
-  });
-
-  document.addEventListener("visibilitychange", function() {
-    if (document.hidden) {
-      modoGesto = "ninguno";
-      pointerIdActivo = null;
-      cancelarHoldYVibracion();
-      setGesto("normal");
-    }
-  });
+  window.addEventListener("pointercancel", function() { modoGesto = "ninguno"; pointerIdActivo = null; indiceAgarre = -1; cancelarHoldYVibracion(); setGesto("normal"); });
+  window.addEventListener("blur", function() { modoGesto = "ninguno"; pointerIdActivo = null; indiceAgarre = -1; cancelarHoldYVibracion(); setGesto("normal"); });
+  document.addEventListener("visibilitychange", function() { if (document.hidden) { modoGesto = "ninguno"; pointerIdActivo = null; indiceAgarre = -1; cancelarHoldYVibracion(); setGesto("normal"); } });
 </script>
 </body>
 </html>
