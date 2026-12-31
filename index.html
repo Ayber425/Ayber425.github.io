@@ -1,485 +1,1050 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PELOT 2023</title>
 <style>
-body {
-font-family: Arial, sans-serif;
-text-align: center;
-background-color: blue;
-margin: 0;
-overflow: hidden;
-user-select: none;
--webkit-user-select: none;
-touch-action: none;
-}
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: radial-gradient(circle at center, #1e40af, #0b1957);
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    color: #fff;
+  }
 
-.contenedor {
-position: absolute;
-top: 50%;
-left: 50%;
-transform: translate(-50%, -50%);
-width: 580px;
-height: 580px;
-max-width: 96vw;
-max-height: 96vw;
-border-radius: 50%;
-background-color: #ff0000;
-color: #ffffff;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-padding: 40px;
-box-sizing: border-box;
-transition: border-radius 0.5s ease, background-color 0.35s ease, transform 0.25s ease;
-cursor: grab;
-touch-action: none;
-}
+  #hud {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+    padding: 8px 14px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
 
-.contenedor:active {
-cursor: grabbing;
-}
+  .hud-timer {
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+  }
 
-.contenedor.riéndose {
-animation: risaPelotita 0.35s ease-in-out infinite;
-}
+  .hud-btn {
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+    color: #fff;
+    background: #ff4081;
+  }
 
-.contenedor.transformado {
-animation: latidoTransformado 0.7s ease-in-out infinite;
-border-radius: 28px;
-background-color: #c2185b;
-}
+  .hud-btn:active {
+    transform: scale(0.95);
+  }
 
-.contenedor.explotando {
-animation: explosion 0.6s ease-out forwards;
-pointer-events: none;
-}
+  .hud-btn.bloqueado {
+    background: rgba(255,255,255,0.18);
+    color: #d1d5db;
+    cursor: pointer;
+  }
 
-.contenedor.mareado {
-animation: mareoPelota 0.5s ease-in-out infinite;
-}
+  .contenedor {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 460px;
+    height: 460px;
+    max-width: 90vw;
+    max-height: 90vw;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff5252, #e60000 60%, #990000);
+    box-shadow:
+      inset -18px -22px 35px rgba(0,0,0,0.35),
+      inset 14px 16px 28px rgba(255,255,255,0.35),
+      0 22px 45px rgba(0,0,0,0.45);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    box-sizing: border-box;
+    transition: border-radius 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s ease;
+    cursor: grab;
+    touch-action: none;
+  }
 
-@keyframes risaPelotita {
-  0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-  25% { transform: translate(-50%, -54%) scale(1.06) rotate(-4deg); }
-  50% { transform: translate(-50%, -47%) scale(0.96) rotate(4deg); }
-  75% { transform: translate(-50%, -53%) scale(1.05) rotate(-3deg); }
-}
+  .contenedor:active {
+    cursor: grabbing;
+  }
 
-@keyframes latidoTransformado {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50% { transform: translate(-50%, -50%) scale(1.08); }
-}
+  .contenedor.riéndose {
+    animation: risaPelotita 0.35s ease-in-out infinite;
+  }
 
-@keyframes explosion {
-  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; filter: brightness(1); }
-  35% { transform: translate(-50%, -50%) scale(1.45); opacity: 1; filter: brightness(2.5); }
-  100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; filter: brightness(3); }
-}
+  .contenedor.transformado {
+    animation: latidoTransformado 0.7s ease-in-out infinite;
+  }
 
-@keyframes mareoPelota {
-  0%, 100% { transform: translate(-50%, -50%) rotate(-8deg); }
-  50% { transform: translate(-50%, -50%) rotate(8deg); }
-}
+  .contenedor.explotando {
+    animation: explosion 0.65s ease-out forwards;
+    pointer-events: none;
+  }
 
-@keyframes parpadeo {
-  0%, 92%, 100% { transform: scaleY(1); }
-  96% { transform: scaleY(0.1); }
-}
+  .contenedor.mareado {
+    animation: mareoPelota 0.5s ease-in-out infinite;
+  }
 
-#ojitos-svg {
-width: 220px;
-height: 110px;
-margin-bottom: 14px;
-pointer-events: none;
-transform-origin: center;
-animation: parpadeo 4.2s infinite;
-}
+  @keyframes risaPelotita {
+    0%, 100% { transform: translate(-50%, -50%) scale(1, 1) rotate(0deg); }
+    25% { transform: translate(-50%, -54%) scale(1.06, 0.94) rotate(-4deg); }
+    50% { transform: translate(-50%, -47%) scale(0.95, 1.07) rotate(4deg); }
+    75% { transform: translate(-50%, -53%) scale(1.05, 0.95) rotate(-3deg); }
+  }
 
-#risa-indicador {
-font-size: 54px;
-min-height: 60px;
-margin-bottom: 8px;
-pointer-events: none;
-}
+  @keyframes latidoTransformado {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.06); }
+  }
 
-button {
-font-size: 28px;
-font-weight: bold;
-padding: 16px 34px;
-border: none;
-border-radius: 16px;
-background-color: #ffffff;
-color: #ff0000;
-cursor: pointer;
-}
+  @keyframes explosion {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; filter: brightness(1); }
+    30% { transform: translate(-50%, -50%) scale(1.5); opacity: 1; filter: brightness(3); }
+    100% { transform: translate(-50%, -50%) scale(2.9); opacity: 0; filter: brightness(4); }
+  }
 
-#resultado {
-font-size: 38px;
-font-weight: bold;
-margin-top: 26px;
-line-height: 1.25;
-min-height: 50px;
-pointer-events: none;
-}
+  @keyframes mareoPelota {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-8deg); }
+    50% { transform: translate(-50%, -50%) rotate(8deg); }
+  }
 
-.particula {
-position: fixed;
-border-radius: 50%;
-pointer-events: none;
-z-index: 9999;
-animation: volarParticula 0.9s ease-out forwards;
-}
+  @keyframes parpadeo {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.1); }
+  }
 
-@keyframes volarParticula {
-  0% { transform: translate(0, 0) scale(1); opacity: 1; }
-  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
-}
+  #accesorio-gorro {
+    position: absolute;
+    top: -58px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 92px;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 10px rgba(0,0,0,0.4));
+    z-index: 5;
+  }
+
+  #accesorio-lentes {
+    position: absolute;
+    top: 32%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 96px;
+    pointer-events: none;
+    z-index: 6;
+    display: none;
+  }
+
+  #accesorio-bigote {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 62px;
+    pointer-events: none;
+    z-index: 6;
+    display: none;
+  }
+
+  #risa-indicador {
+    font-size: 38px;
+    min-height: 44px;
+    margin-bottom: 2px;
+    pointer-events: none;
+  }
+
+  #cara-svg {
+    width: 240px;
+    height: 130px;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  #ojos-grupo {
+    transform-origin: 120px 72px;
+    animation: parpadeo 4.2s infinite;
+  }
+
+  .ceja {
+    transition: transform 0.25s ease, d 0.25s ease;
+    transform-origin: center;
+  }
+
+  #btn-boca {
+    font-size: 20px;
+    font-weight: bold;
+    padding: 12px 30px;
+    margin-top: 2px;
+    border: 5px solid #6b0000;
+    border-radius: 14px 14px 52px 52px;
+    background: linear-gradient(180deg, #ff99ac 0%, #c9184a 40%, #590d22 100%);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: inset 0 6px 0 rgba(255,255,255,0.85), 0 6px 14px rgba(0,0,0,0.3);
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    min-width: 170px;
+  }
+
+  #btn-boca:hover {
+    transform: scale(1.06);
+  }
+
+  #btn-boca:active {
+    transform: scale(0.95);
+  }
+
+  #btn-boca.boca-risa {
+    border-radius: 10px 10px 70px 70px;
+    padding: 16px 38px;
+    transform: scale(1.1);
+  }
+
+  #btn-boca.boca-sorpresa {
+    border-radius: 50%;
+    padding: 18px 24px;
+    min-width: 90px;
+  }
+
+  #btn-boca.boca-enojado {
+    border-radius: 36px 36px 12px 12px;
+    padding: 10px 28px;
+    background: #3b0000;
+  }
+
+  #btn-boca.boca-mareado {
+    border-radius: 28px 12px 28px 12px;
+    transform: rotate(-6deg);
+  }
+
+  #btn-boca.boca-hablando {
+    animation: hablarBoca 0.28s ease-in-out infinite alternate;
+  }
+
+  @keyframes hablarBoca {
+    from { transform: scaleY(0.85); border-radius: 18px; }
+    to { transform: scaleY(1.18); border-radius: 16px 16px 46px 46px; }
+  }
+
+  #resultado {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 16px;
+    line-height: 1.3;
+    min-height: 54px;
+    max-width: 92%;
+    pointer-events: none;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    overflow-y: auto;
+    max-height: 115px;
+  }
+
+  .particula {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 12px rgba(255,255,255,0.8);
+  }
+
+  .shockwave {
+    position: fixed;
+    border: 8px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%) scale(0.1);
+    animation: expandirOnda 0.7s ease-out forwards;
+  }
+
+  @keyframes expandirOnda {
+    to { transform: translate(-50%, -50%) scale(5); opacity: 0; border-width: 1px; }
+  }
+
+  .flash-pantalla {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10000;
+    animation: flashBoom 0.45s ease-out;
+  }
+
+  @keyframes flashBoom {
+    0% { opacity: 0.75; }
+    100% { opacity: 0; }
+  }
+
+  #panel-armario {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.94);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 16px;
+    z-index: 2000;
+    display: none;
+    width: 90%;
+    max-width: 440px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+  }
+
+  #panel-armario h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+  }
+
+  .armario-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .ropa-btn {
+    background: rgba(255,255,255,0.12);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 8px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #fff;
+  }
+
+  .ropa-btn:hover {
+    background: rgba(255,255,255,0.24);
+  }
+
+  /* Alerta personalizada de modo bloqueado */
+  #alerta-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+  }
+
+  #alerta-caja {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 2px solid #ff4081;
+    border-radius: 24px;
+    padding: 26px 22px;
+    width: 86%;
+    max-width: 340px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    animation: popAlerta 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes popAlerta {
+    from { transform: scale(0.75); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  #alerta-icono {
+    font-size: 48px;
+    margin-bottom: 8px;
+  }
+
+  #alerta-titulo {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0 0 10px 0;
+    color: #ff80ab;
+  }
+
+  #alerta-mensaje {
+    font-size: 16px;
+    line-height: 1.45;
+    margin: 0 0 18px 0;
+    color: #f1f5f9;
+  }
+
+  #alerta-btn {
+    background: #ff4081;
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 10px 26px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(255,64,129,0.4);
+  }
+
+  #alerta-btn:active {
+    transform: scale(0.95);
+  }
 </style>
 </head>
 <body>
-<div class="contenedor" id="pelotita">
-<div id="risa-indicador"></div>
-<svg id="ojitos-svg" viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="42" cy="82" rx="18" ry="10" fill="#ff9eb5" opacity="0.75"/>
-  <ellipse cx="178" cy="82" rx="18" ry="10" fill="#ff9eb5" opacity="0.75"/>
-  <g>
-    <circle cx="66" cy="52" r="34" fill="#1a1a1a"/>
-    <circle cx="66" cy="52" r="30" fill="#0d0d0d"/>
-    <ellipse cx="56" cy="39" rx="12" ry="14" fill="#ffffff" transform="rotate(-18 56 39)"/>
-    <circle cx="79" cy="64" r="7" fill="#ffffff"/>
-    <circle cx="52" cy="63" r="3.5" fill="#ffffff" opacity="0.85"/>
-  </g>
-  <g>
-    <circle cx="154" cy="52" r="34" fill="#1a1a1a"/>
-    <circle cx="154" cy="52" r="30" fill="#0d0d0d"/>
-    <ellipse cx="144" cy="39" rx="12" ry="14" fill="#ffffff" transform="rotate(-18 144 39)"/>
-    <circle cx="167" cy="64" r="7" fill="#ffffff"/>
-    <circle cx="140" cy="63" r="3.5" fill="#ffffff" opacity="0.85"/>
-  </g>
-</svg>
-<button onclick="verificar()">Tocar aquí</button>
-<div id="resultado"></div>
-</div>
+
+  <div id="hud">
+    <div class="hud-timer" id="tiempo-display">⏱️ 00:00</div>
+    <button class="hud-btn bloqueado" id="btn-armario" onclick="abrirArmario()">🔒 Armario (15m)</button>
+    <button class="hud-btn bloqueado" id="btn-anecdotas" onclick="contarAnecdota()">🔒 Anécdotas (30m)</button>
+    <button class="hud-btn" style="background:#00b0ff;" onclick="toggleModoPlastilina()" id="btn-plastilina">🫠 Moldear: ON</button>
+  </div>
+
+  <div class="contenedor" id="pelotita">
+    <div id="accesorio-gorro"></div>
+    <div id="accesorio-lentes"></div>
+    <div id="accesorio-bigote"></div>
+
+    <div id="risa-indicador"></div>
+
+    <svg id="cara-svg" viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg">
+      <path id="ceja-izq" class="ceja" d="M 40 28 Q 68 16 96 28" stroke="#1a1a1a" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path id="ceja-der" class="ceja" d="M 144 28 Q 172 16 200 28" stroke="#1a1a1a" stroke-width="10" stroke-linecap="round" fill="none"/>
+
+      <ellipse cx="38" cy="100" rx="18" ry="10" fill="#ff9eb5" opacity="0.75"/>
+      <ellipse cx="202" cy="100" rx="18" ry="10" fill="#ff9eb5" opacity="0.75"/>
+
+      <g id="ojos-grupo">
+        <g>
+          <circle cx="72" cy="70" r="32" fill="#1a1a1a"/>
+          <circle cx="72" cy="70" r="28" fill="#0d0d0d"/>
+          <ellipse cx="62" cy="57" rx="11" ry="13" fill="#ffffff" transform="rotate(-18 62 57)"/>
+          <circle cx="84" cy="82" r="6.5" fill="#ffffff"/>
+        </g>
+        <g>
+          <circle cx="168" cy="70" r="32" fill="#1a1a1a"/>
+          <circle cx="168" cy="70" r="28" fill="#0d0d0d"/>
+          <ellipse cx="158" cy="57" rx="11" ry="13" fill="#ffffff" transform="rotate(-18 158 57)"/>
+          <circle cx="180" cy="82" r="6.5" fill="#ffffff"/>
+        </g>
+      </g>
+    </svg>
+
+    <button id="btn-boca" onclick="verificar()">Tocar aquí</button>
+
+    <div id="resultado"></div>
+  </div>
+
+  <div id="panel-armario">
+    <h3>👕 Armario de Pelotita</h3>
+    <div class="armario-grid">
+      <button class="ropa-btn" onclick="ponerRopa('gorro', '')">🚫</button>
+      <button class="ropa-btn" onclick="ponerRopa('gorro', '🎩')">🎩</button>
+      <button class="ropa-btn" onclick="ponerRopa('gorro', '👑')">👑</button>
+      <button class="ropa-btn" onclick="ponerRopa('gorro', '🧢')">🧢</button>
+      <button class="ropa-btn" onclick="ponerRopa('lentes', '')">🚫</button>
+      <button class="ropa-btn" onclick="ponerRopa('lentes', '😎')">😎</button>
+      <button class="ropa-btn" onclick="ponerRopa('lentes', '🤓')">🤓</button>
+      <button class="ropa-btn" onclick="ponerRopa('bigote', '🥸')">🥸</button>
+    </div>
+    <div class="armario-grid">
+      <button class="ropa-btn" onclick="cambiarColorPelota('#e60000', '#990000')" style="background:#e60000;"></button>
+      <button class="ropa-btn" onclick="cambiarColorPelota('#8e24aa', '#4a148c')" style="background:#8e24aa;"></button>
+      <button class="ropa-btn" onclick="cambiarColorPelota('#00c853', '#1b5e20')" style="background:#00c853;"></button>
+      <button class="ropa-btn" onclick="cambiarColorPelota('#ff9100', '#e65100')" style="background:#ff9100;"></button>
+    </div>
+    <button class="hud-btn" style="width:100%;" onclick="abrirArmario()">Cerrar Armario</button>
+  </div>
+
+  <!-- Alerta modal de modos bloqueados -->
+  <div id="alerta-overlay" onclick="cerrarAlerta(event)">
+    <div id="alerta-caja">
+      <div id="alerta-icono">🔒</div>
+      <h3 id="alerta-titulo">Modo Bloqueado</h3>
+      <p id="alerta-mensaje"></p>
+      <button id="alerta-btn" onclick="cerrarAlerta()">Entendido</button>
+    </div>
+  </div>
 
 <script>
-var pelotita = document.getElementById("pelotita");
-var indicador = document.getElementById("risa-indicador");
-var resultadoEl = document.getElementById("resultado");
+  var pelotita = document.getElementById("pelotita");
+  var indicador = document.getElementById("risa-indicador");
+  var resultadoEl = document.getElementById("resultado");
+  var btnBoca = document.getElementById("btn-boca");
+  var cejaIzq = document.getElementById("ceja-izq");
+  var cejaDer = document.getElementById("ceja-der");
 
-var enTransformacion = false;
-var explotada = false;
-var lanzando = false;
+  var tiempoDisplay = document.getElementById("tiempo-display");
+  var btnArmario = document.getElementById("btn-armario");
+  var btnAnecdotas = document.getElementById("btn-anecdotas");
+  var panelArmario = document.getElementById("panel-armario");
 
-var posX = window.innerWidth / 2;
-var posY = window.innerHeight / 2;
-var velX = 0;
-var velY = 0;
+  var alertaOverlay = document.getElementById("alerta-overlay");
+  var alertaTitulo = document.getElementById("alerta-titulo");
+  var alertaMensaje = document.getElementById("alerta-mensaje");
 
-var arrastrando = false;
-var inicioX = 0;
-var inicioY = 0;
-var ultimoX = 0;
-var ultimoY = 0;
-var ultimoTiempo = 0;
-var pressTimer = null;
-var vibrarInterval = null;
-var pressStart = 0;
-var colorInterval = null;
+  var enTransformacion = false;
+  var explotada = false;
+  var lanzando = false;
+  var modoPlastilina = true;
 
-var formasRandom = [
-  { emoji: "❤️", texto: "¡Se convirtió en un corazón!", color: "#e91e63", radio: "35%" },
-  { emoji: "💘", texto: "Modo romántico activado", color: "#d81b60", radio: "45% 45% 15% 15%" },
-  { emoji: "⚽", texto: "Modo fútbol de machos", color: "#1b5e20", radio: "50%" },
-  { emoji: "🍺", texto: "Una helada entre patas", color: "#ef6c00", radio: "18px" },
-  { emoji: "💪", texto: "Pura fuerza y gimnasio", color: "#37474f", radio: "24px" },
-  { emoji: "🌹", texto: "Un detalle de amor", color: "#880e4f", radio: "40% 10% 40% 10%" },
-  { emoji: "🏍️", texto: "Ruta en moto con los panas", color: "#263238", radio: "14px" },
-  { emoji: "💋", texto: "Mucho amor en el aire", color: "#ad1457", radio: "50%" }
-];
+  var posX = window.innerWidth / 2;
+  var posY = window.innerHeight / 2;
+  var velX = 0;
+  var velY = 0;
 
-var coloresArcoiris = [
-  "#ff1744", "#f50057", "#d500f9", "#651fff",
-  "#2979ff", "#00e5ff", "#00e676", "#ffea00", "#ff9100"
-];
+  var arrastrando = false;
+  var inicioX = 0;
+  var inicioY = 0;
+  var ultimoX = 0;
+  var ultimoY = 0;
+  var ultimoTiempo = 0;
+  var pressTimer = null;
+  var vibrarInterval = null;
+  var pressStart = 0;
+  var colorInterval = null;
 
-function iniciarTransformacionRandom() {
-  if (enTransformacion || explotada || lanzando || arrastrando) return;
-  enTransformacion = true;
+  var colorBase1 = "#ff5252";
+  var colorBase2 = "#e60000";
+  var colorBase3 = "#990000";
 
-  var forma = formasRandom[Math.floor(Math.random() * formasRandom.length)];
+  var segundosJugados = parseInt(localStorage.getItem("pelot_segundos") || "0", 10);
+  var REQ_ARMARIO = 15 * 60;
+  var REQ_ANECDOTAS = 30 * 60;
 
-  pelotita.classList.remove("riéndose", "mareado");
-  pelotita.classList.add("transformado");
-  pelotita.style.backgroundColor = forma.color;
-  pelotita.style.borderRadius = forma.radio;
-  indicador.innerHTML = forma.emoji;
-  resultadoEl.innerHTML = forma.texto;
-
-  setTimeout(function() {
-    if (!explotada && !lanzando) {
-      pelotita.classList.remove("transformado");
-      pelotita.style.backgroundColor = "";
-      pelotita.style.borderRadius = "";
-      indicador.innerHTML = "";
-    }
-    enTransformacion = false;
-  }, 2600);
-}
-
-setInterval(function() {
-  if (Math.random() < 0.35) {
-    iniciarTransformacionRandom();
+  function formatearTiempo(seg) {
+    var m = Math.floor(seg / 60);
+    var s = seg % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
   }
-}, 5000);
 
-function verificar() {
-  if (explotada || lanzando) return;
+  function mostrarAlerta(titulo, mensaje) {
+    alertaTitulo.textContent = titulo;
+    alertaMensaje.textContent = mensaje;
+    alertaOverlay.style.display = "flex";
+  }
 
-  pelotita.classList.remove("riéndose", "transformado", "mareado");
-  pelotita.style.backgroundColor = "";
-  pelotita.style.borderRadius = "";
-  enTransformacion = false;
-  indicador.innerHTML = "";
-  resultadoEl.innerHTML = "Cargando...";
+  function cerrarAlerta(e) {
+    if (!e || e.target === alertaOverlay || e.target.id === "alerta-btn") {
+      alertaOverlay.style.display = "none";
+    }
+  }
 
-  setTimeout(function() {
+  function actualizarHUD() {
+    tiempoDisplay.textContent = "⏱️ " + formatearTiempo(segundosJugados);
+
+    if (segundosJugados >= REQ_ARMARIO) {
+      btnArmario.classList.remove("bloqueado");
+      btnArmario.textContent = "👕 Armario";
+    } else {
+      var faltaA = Math.ceil((REQ_ARMARIO - segundosJugados) / 60);
+      btnArmario.textContent = "🔒 Armario (" + faltaA + "m)";
+    }
+
+    if (segundosJugados >= REQ_ANECDOTAS) {
+      btnAnecdotas.classList.remove("bloqueado");
+      btnAnecdotas.textContent = "📖 Anécdotas";
+    } else {
+      var faltaN = Math.ceil((REQ_ANECDOTAS - segundosJugados) / 60);
+      btnAnecdotas.textContent = "🔒 Anécdotas (" + faltaN + "m)";
+    }
+  }
+
+  actualizarHUD();
+  setInterval(function() {
+    segundosJugados++;
+    localStorage.setItem("pelot_segundos", segundosJugados);
+    actualizarHUD();
+  }, 1000);
+
+  function setGesto(gesto) {
+    btnBoca.classList.remove("boca-risa", "boca-sorpresa", "boca-enojado", "boca-mareado", "boca-hablando");
+
+    if (gesto === "normal") {
+      cejaIzq.style.transform = "rotate(0deg) translateY(0)";
+      cejaDer.style.transform = "rotate(0deg) translateY(0)";
+    } else if (gesto === "risa") {
+      cejaIzq.style.transform = "rotate(-10deg) translateY(-6px)";
+      cejaDer.style.transform = "rotate(10deg) translateY(-6px)";
+      btnBoca.classList.add("boca-risa");
+    } else if (gesto === "enojado") {
+      cejaIzq.style.transform = "rotate(18deg) translateY(6px)";
+      cejaDer.style.transform = "rotate(-18deg) translateY(6px)";
+      btnBoca.classList.add("boca-enojado");
+    } else if (gesto === "sorpresa") {
+      cejaIzq.style.transform = "translateY(-12px)";
+      cejaDer.style.transform = "translateY(-12px)";
+      btnBoca.classList.add("boca-sorpresa");
+    } else if (gesto === "mareado") {
+      cejaIzq.style.transform = "rotate(16deg) translateY(-4px)";
+      cejaDer.style.transform = "rotate(-10deg) translateY(5px)";
+      btnBoca.classList.add("boca-mareado");
+    } else if (gesto === "hablando") {
+      cejaIzq.style.transform = "translateY(-4px)";
+      cejaDer.style.transform = "translateY(-4px)";
+      btnBoca.classList.add("boca-hablando");
+    }
+  }
+
+  function toggleModoPlastilina() {
+    modoPlastilina = !modoPlastilina;
+    document.getElementById("btn-plastilina").textContent = modoPlastilina ? "🫠 Moldear: ON" : "🫠 Moldear: OFF";
+    if (!modoPlastilina) {
+      pelotita.style.borderRadius = "50%";
+    }
+  }
+
+  function aplicarPlastilina(dx, dy) {
+    if (!modoPlastilina) return;
+    var rx = Math.max(25, Math.min(75, 50 + dx * 0.25));
+    var ry = Math.max(25, Math.min(75, 50 - dy * 0.25));
+    var br = rx + "% " + (100 - rx) + "% " + ry + "% " + (100 - ry) + "% / " +
+             ry + "% " + (100 - ry) + "% " + rx + "% " + (100 - rx) + "%";
+    pelotita.style.borderRadius = br;
+  }
+
+  function abrirArmario() {
+    if (segundosJugados < REQ_ARMARIO) {
+      var falta = Math.ceil((REQ_ARMARIO - segundosJugados) / 60);
+      setGesto("enojado");
+      mostrarAlerta(
+        "👕 Armario bloqueado",
+        "Debes jugar durante 15 minutos para desbloquear el armario de ropas. Te faltan aproximadamente " + falta + " min."
+      );
+      setTimeout(() => setGesto("normal"), 2000);
+      return;
+    }
+    panelArmario.style.display = panelArmario.style.display === "block" ? "none" : "block";
+  }
+
+  function ponerRopa(tipo, emoji) {
+    var el = document.getElementById("accesorio-" + tipo);
+    if (!emoji) {
+      el.style.display = "none";
+      el.textContent = "";
+    } else {
+      el.style.display = "block";
+      el.textContent = emoji;
+    }
+    setGesto("risa");
+    resultadoEl.innerHTML = "¡Oye, qué bien me queda esto!";
+    setTimeout(() => setGesto("normal"), 1800);
+  }
+
+  function cambiarColorPelota(c1, c2) {
+    colorBase1 = c1;
+    colorBase2 = c1;
+    colorBase3 = c2;
+    pelotita.style.background = "radial-gradient(circle at 35% 30%, " + c1 + ", " + c2 + ")";
+  }
+
+  var anecdotas = [
+    "Una vez un pata se quedó dormido en el bus y terminó en otro distrito sin saldo. Lo bueno es que el cobrador le tuvo pena y lo trajo de vuelta gratis.",
+    "Te cuento una: un tipo mandó un audio rajando de su jefe... ¡y se lo mandó al mismo jefe! Dijo que le hackearon el celular y al final no le creyeron nada.",
+    "El otro día un amigo cocinó arroz por primera vez y le salió tan duro que el tenedor se dobló. Ahora le dicen el albañil de la cocina.",
+    "Una vez alguien entró a una entrevista de trabajo con un zapato negro y otro azul, y el jefe ni cuenta se dio hasta que salió a despedirlo.",
+    "Dicen que una vez se cortó la luz en plena boda, todos sacaron el celular y terminó pareciendo un concierto épico con karaoke.",
+    "Un pata compró un celular barato por internet y cuando abrió la caja solo había una piedra pintada y un papelito que decía suerte la próxima.",
+    "Una vez un señor fue a reclamar a una tienda bien bravo y resultó que ni siquiera estaba en la tienda donde había comprado.",
+    "Te juro que una vez alguien le dijo 'igualmente' al mesero cuando le dijo 'buen provecho'... y se quedó mirando la pared tres minutos de pura vergüenza.",
+    "En un cumpleaños, el primo fue a apagar las velas con tanto impulso que se llevó la torta entera en la cara antes de que nadie probara.",
+    "Una vez se subió un gato a un escenario en pleno concierto y la gente le terminó aplaudiendo más al gato que al cantante.",
+    "Un tipo se preparó toda la semana para declararse por mensaje, escribió un testamento, y le respondió 'ok gracias'.",
+    "Alguien se fue a correr de madrugada para cambiar su vida, se tropezó en la primera esquina y terminó yendo directo por desayuno.",
+    "Una vez un pata escondió sus llaves en un lugar 'seguro' y cuando se acordó dónde estaban ya había cambiado la chapa.",
+    "Te cuento: una señora saludó con toda la emoción a alguien en la calle, y cuando se dio la vuelta era un desconocido. Fingió que se estaba rascando la cabeza.",
+    "En un examen, alguien puso el nombre del profe en la hoja en vez del suyo. Los nervios no perdonan.",
+    "Un amigo intentó impresionar en el gimnasio cargando más peso del que podía y terminó haciendo el ruido de una tetera hirviendo.",
+    "Una vez se fue el internet en toda la cuadra y todos los vecinos se conocieron por primera vez porque salieron a ver qué pasaba.",
+    "Alguien fue al cine solo para relajarse y se quedó dormido desde los tráilers hasta los créditos. Pagó la siesta más cara de su vida.",
+    "Un tipo quiso reparar una fuga de agua mirando un tutorial de 2 minutos y terminó inundando hasta el patio del vecino.",
+    "Dicen que una vez un perro se robó una empanada de una mesa, salió corriendo y volvió al rato a ver si le invitaban servilleta."
+  ];
+
+  function contarAnecdota() {
+    if (segundosJugados < REQ_ANECDOTAS) {
+      var falta = Math.ceil((REQ_ANECDOTAS - segundosJugados) / 60);
+      setGesto("enojado");
+      mostrarAlerta(
+        "📖 Modo Anécdotas bloqueado",
+        "Debes jugar durante 30 minutos para desbloquear el modo anécdotas. Te faltan aproximadamente " + falta + " min."
+      );
+      setTimeout(() => setGesto("normal"), 2000);
+      return;
+    }
+    var a = anecdotas[Math.floor(Math.random() * anecdotas.length)];
+    pelotita.classList.remove("riéndose", "transformado", "mareado");
+    indicador.innerHTML = "🗣️";
+    setGesto("hablando");
+    resultadoEl.innerHTML = a;
+    setTimeout(() => {
+      indicador.innerHTML = "";
+      setGesto("normal");
+    }, 6500);
+  }
+
+  var formasRandom = [
+    { emoji: "❤️", texto: "¡Se convirtió en un corazón!", color: "#e91e63", radio: "35%", gesto: "risa" },
+    { emoji: "💘", texto: "Modo romántico activado", color: "#d81b60", radio: "45% 45% 15% 15%", gesto: "sorpresa" },
+    { emoji: "⚽", texto: "Modo fútbol de machos", color: "#1b5e20", radio: "50%", gesto: "enojado" },
+    { emoji: "🍺", texto: "Una helada entre patas", color: "#ef6c00", radio: "18px", gesto: "risa" },
+    { emoji: "💪", texto: "Pura fuerza y gimnasio", color: "#37474f", radio: "24px", gesto: "enojado" },
+    { emoji: "🌹", texto: "Un detalle de amor", color: "#880e4f", radio: "40% 10% 40% 10%", gesto: "normal" },
+    { emoji: "🏍️", texto: "Ruta en moto con los panas", color: "#263238", radio: "14px", gesto: "sorpresa" },
+    { emoji: "💋", texto: "Mucho amor en el aire", color: "#ad1457", radio: "50%", gesto: "risa" }
+  ];
+
+  var coloresArcoiris = [
+    "#ff1744", "#f50057", "#d500f9", "#651fff",
+    "#2979ff", "#00e5ff", "#00e676", "#ffea00", "#ff9100"
+  ];
+
+  function iniciarTransformacionRandom() {
+    if (enTransformacion || explotada || lanzando || arrastrando) return;
+    enTransformacion = true;
+
+    var forma = formasRandom[Math.floor(Math.random() * formasRandom.length)];
+
+    pelotita.classList.remove("riéndose", "mareado");
+    pelotita.classList.add("transformado");
+    pelotita.style.background = forma.color;
+    pelotita.style.borderRadius = forma.radio;
+    indicador.innerHTML = forma.emoji;
+    resultadoEl.innerHTML = forma.texto;
+    setGesto(forma.gesto);
+
+    setTimeout(function() {
+      if (!explotada && !lanzando) {
+        pelotita.classList.remove("transformado");
+        pelotita.style.background = "radial-gradient(circle at 35% 30%, " + colorBase1 + ", " + colorBase2 + " 60%, " + colorBase3 + ")";
+        pelotita.style.borderRadius = "50%";
+        indicador.innerHTML = "";
+        setGesto("normal");
+      }
+      enTransformacion = false;
+    }, 2600);
+  }
+
+  setInterval(function() {
+    if (Math.random() < 0.35) {
+      iniciarTransformacionRandom();
+    }
+  }, 5500);
+
+  function verificar() {
     if (explotada || lanzando) return;
-    var opciones = [
-      { texto: "Eres gay", reir: true },
-      { texto: "Eres hombre", reir: false },
-      { texto: "Eres mujer", reir: false },
-      { texto: "¿Eres lesbiana?", reir: true },
-      { texto: "Acéptalo, eres lesbiana", reir: true },
-      { texto: "Ya sabías que eras gay, acéptalo", reir: true },
-      { texto: "A de seguro no te bañas", reir: true },
-      { texto: "ya vete por qué sigues jugando?", reir: false },
-      { texto: "Eres bisexual", reir: true },
-      { texto: "sigue jugando ya casi entro al sistema", reir: true },
-      { texto: "me aburro", reir: false }
-    ];
 
-    var elegido = opciones[Math.floor(Math.random() * opciones.length)];
-    resultadoEl.innerHTML = elegido.texto;
+    pelotita.classList.remove("riéndose", "transformado", "mareado");
+    pelotita.style.background = "radial-gradient(circle at 35% 30%, " + colorBase1 + ", " + colorBase2 + " 60%, " + colorBase3 + ")";
+    pelotita.style.borderRadius = "50%";
+    enTransformacion = false;
+    indicador.innerHTML = "🤔";
+    setGesto("sorpresa");
+    resultadoEl.innerHTML = "Cargando...";
 
-    if (elegido.reir) {
-      pelotita.classList.add("riéndose");
-      indicador.innerHTML = "😂 jajaja";
-    } else {
-      pelotita.classList.remove("riéndose");
-      indicador.innerHTML = "";
+    setTimeout(function() {
+      if (explotada || lanzando) return;
+      var opciones = [
+        { texto: "Eres gay", reir: true },
+        { texto: "Eres hombre", reir: false },
+        { texto: "Eres mujer", reir: false },
+        { texto: "¿Eres lesbiana?", reir: true },
+        { texto: "Acéptalo, eres lesbiana", reir: true },
+        { texto: "Ya sabías que eras gay, acéptalo", reir: true },
+        { texto: "A de seguro no te bañas", reir: true },
+        { texto: "ya vete por qué sigues jugando?", reir: false },
+        { texto: "Eres bisexual", reir: true },
+        { texto: "sigue jugando ya casi entro al sistema", reir: true },
+        { texto: "me aburro", reir: false }
+      ];
+
+      var elegido = opciones[Math.floor(Math.random() * opciones.length)];
+      resultadoEl.innerHTML = elegido.texto;
+
+      if (elegido.reir) {
+        pelotita.classList.add("riéndose");
+        indicador.innerHTML = "😂 jajaja";
+        setGesto("risa");
+      } else {
+        pelotita.classList.remove("riéndose");
+        indicador.innerHTML = "";
+        setGesto("normal");
+      }
+    }, 1800);
+  }
+
+  function detenerPresion() {
+    if (pressTimer) {
+      clearTimeout(pressTimer);
+      pressTimer = null;
     }
-  }, 2000);
-}
-
-function detenerPresion() {
-  if (pressTimer) {
-    clearTimeout(pressTimer);
-    pressTimer = null;
-  }
-  if (vibrarInterval) {
-    clearInterval(vibrarInterval);
-    vibrarInterval = null;
-  }
-  if (!explotada && !lanzando) {
-    pelotita.style.transform = "translate(-50%, -50%)";
-  }
-}
-
-function crearExplosion() {
-  var rect = pelotita.getBoundingClientRect();
-  var cx = rect.left + rect.width / 2;
-  var cy = rect.top + rect.height / 2;
-
-  for (var i = 0; i < 36; i++) {
-    var p = document.createElement("div");
-    p.className = "particula";
-    var tam = Math.random() * 26 + 10;
-    p.style.width = tam + "px";
-    p.style.height = tam + "px";
-    p.style.left = cx + "px";
-    p.style.top = cy + "px";
-    p.style.backgroundColor = coloresArcoiris[Math.floor(Math.random() * coloresArcoiris.length)];
-    var ang = Math.random() * Math.PI * 2;
-    var dist = Math.random() * 340 + 80;
-    p.style.setProperty("--tx", Math.cos(ang) * dist + "px");
-    p.style.setProperty("--ty", Math.sin(ang) * dist + "px");
-    document.body.appendChild(p);
-    (function(el) {
-      setTimeout(function() { el.remove(); }, 950);
-    })(p);
-  }
-}
-
-function explotarPelotita() {
-  if (explotada) return;
-  explotada = true;
-  detenerPresion();
-
-  if (navigator.vibrate) {
-    navigator.vibrate([120, 40, 220]);
-  }
-
-  pelotita.classList.remove("riéndose", "transformado", "mareado");
-  indicador.innerHTML = "💥";
-  resultadoEl.innerHTML = "¡BOOM!";
-  pelotita.classList.add("explotando");
-  crearExplosion();
-
-  setTimeout(function() {
-    pelotita.classList.remove("explotando");
-    pelotita.style.backgroundColor = "";
-    pelotita.style.borderRadius = "";
-    pelotita.style.left = "50%";
-    pelotita.style.top = "50%";
-    pelotita.style.transform = "translate(-50%, -50%)";
-    posX = window.innerWidth / 2;
-    posY = window.innerHeight / 2;
-    indicador.innerHTML = "😵‍💫";
-    resultadoEl.innerHTML = "¡Me hiciste explotar!";
-    explotada = false;
-  }, 1900);
-}
-
-function lanzarPelotita(vx, vy) {
-  lanzando = true;
-  enTransformacion = false;
-  pelotita.classList.remove("riéndose", "transformado", "mareado");
-  pelotita.style.transition = "background-color 0.15s ease";
-
-  velX = vx * 18;
-  velY = vy * 18;
-
-  if (Math.hypot(velX, velY) < 12) {
-    velX = (Math.random() - 0.5) * 34;
-    velY = -22 - Math.random() * 14;
-  }
-
-  if (colorInterval) clearInterval(colorInterval);
-  colorInterval = setInterval(function() {
-    var c = coloresArcoiris[Math.floor(Math.random() * coloresArcoiris.length)];
-    pelotita.style.backgroundColor = c;
-  }, 120);
-
-  indicador.innerHTML = "🌪️";
-  resultadoEl.innerHTML = "¡Aaaahhh!";
-
-  function animar() {
-    if (!lanzando || explotada) return;
-
-    posX += velX;
-    posY += velY;
-
-    velX *= 0.985;
-    velY *= 0.985;
-
-    var radio = pelotita.offsetWidth / 2;
-    var minX = Math.min(radio, window.innerWidth / 2);
-    var maxX = Math.max(window.innerWidth - radio, window.innerWidth / 2);
-    var minY = Math.min(radio, window.innerHeight / 2);
-    var maxY = Math.max(window.innerHeight - radio, window.innerHeight / 2);
-
-    if (posX < minX) { posX = minX; velX = Math.abs(velX) * 0.85; }
-    if (posX > maxX) { posX = maxX; velX = -Math.abs(velX) * 0.85; }
-    if (posY < minY) { posY = minY; velY = Math.abs(velY) * 0.85; }
-    if (posY > maxY) { posY = maxY; velY = -Math.abs(velY) * 0.85; }
-
-    pelotita.style.left = posX + "px";
-    pelotita.style.top = posY + "px";
-    pelotita.style.transform = "translate(-50%, -50%)";
-
-    if (Math.hypot(velX, velY) > 1.2) {
-      requestAnimationFrame(animar);
-    } else {
-      lanzando = false;
-      clearInterval(colorInterval);
-      colorInterval = null;
-      pelotita.style.backgroundColor = "#ff0000";
-      pelotita.style.transition = "border-radius 0.5s ease, background-color 0.35s ease, transform 0.25s ease";
-      pelotita.classList.add("mareado");
-      indicador.innerHTML = "😵‍💫";
-      resultadoEl.innerHTML = "ok ok ya basta lo siento";
+    if (vibrarInterval) {
+      clearInterval(vibrarInterval);
+      vibrarInterval = null;
+    }
+    if (!explotada && !lanzando) {
+      pelotita.style.transform = "translate(-50%, -50%)";
+      pelotita.style.borderRadius = "50%";
     }
   }
 
-  requestAnimationFrame(animar);
-}
+  function crearExplosion() {
+    var rect = pelotita.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
 
-pelotita.addEventListener("pointerdown", function(e) {
-  if (e.target.tagName === "BUTTON" || explotada || lanzando) return;
+    var flash = document.createElement("div");
+    flash.className = "flash-pantalla";
+    document.body.appendChild(flash);
+    setTimeout(() => flash.remove(), 460);
 
-  arrastrando = true;
-  inicioX = e.clientX;
-  inicioY = e.clientY;
-  ultimoX = e.clientX;
-  ultimoY = e.clientY;
-  ultimoTiempo = Date.now();
-  pressStart = Date.now();
+    var onda = document.createElement("div");
+    onda.className = "shockwave";
+    onda.style.left = cx + "px";
+    onda.style.top = cy + "px";
+    onda.style.width = "180px";
+    onda.style.height = "180px";
+    document.body.appendChild(onda);
+    setTimeout(() => onda.remove(), 750);
 
-  var rect = pelotita.getBoundingClientRect();
-  posX = rect.left + rect.width / 2;
-  posY = rect.top + rect.height / 2;
+    for (var i = 0; i < 48; i++) {
+      (function() {
+        var p = document.createElement("div");
+        p.className = "particula";
+        var tam = Math.random() * 24 + 8;
+        p.style.width = tam + "px";
+        p.style.height = tam + "px";
+        p.style.left = cx + "px";
+        p.style.top = cy + "px";
+        p.style.backgroundColor = coloresArcoiris[Math.floor(Math.random() * coloresArcoiris.length)];
+        document.body.appendChild(p);
 
-  pelotita.classList.remove("riéndose", "transformado", "mareado");
+        var ang = Math.random() * Math.PI * 2;
+        var speed = Math.random() * 14 + 6;
+        var vx = Math.cos(ang) * speed;
+        var vy = Math.sin(ang) * speed - 4;
+        var px = cx, py = cy, vida = 1;
 
-  vibrarInterval = setInterval(function() {
-    var elapsed = Date.now() - pressStart;
-    var intensidad = Math.min(elapsed / 2000, 1) * 14;
-    var rx = (Math.random() - 0.5) * 2 * intensidad;
-    var ry = (Math.random() - 0.5) * 2 * intensidad;
-    var escala = 1 + (elapsed / 2000) * 0.12;
-    pelotita.style.transform = "translate(calc(-50% + " + rx + "px), calc(-50% + " + ry + "px)) scale(" + escala + ")";
-    if (navigator.vibrate && elapsed > 200) {
-      navigator.vibrate(20);
+        function mover() {
+          px += vx;
+          py += vy;
+          vy += 0.35;
+          vida -= 0.018;
+          p.style.left = px + "px";
+          p.style.top = py + "px";
+          p.style.opacity = Math.max(0, vida);
+          p.style.transform = "scale(" + vida + ")";
+          if (vida > 0) requestAnimationFrame(mover);
+          else p.remove();
+        }
+        requestAnimationFrame(mover);
+      })();
     }
-  }, 45);
+  }
 
-  pressTimer = setTimeout(function() {
-    arrastrando = false;
-    explotarPelotita();
-  }, 2000);
-});
-
-window.addEventListener("pointermove", function(e) {
-  if (!arrastrando || explotada || lanzando) return;
-
-  var dx = e.clientX - inicioX;
-  var dy = e.clientY - inicioY;
-
-  if (Math.hypot(dx, dy) > 14) {
+  function explotarPelotita() {
+    if (explotada) return;
+    explotada = true;
     detenerPresion();
-    posX += e.clientX - ultimoX;
-    posY += e.clientY - ultimoY;
-    pelotita.style.left = posX + "px";
-    pelotita.style.top = posY + "px";
-    pelotita.style.transform = "translate(-50%, -50%)";
+
+    if (navigator.vibrate) {
+      navigator.vibrate([120, 40, 220]);
+    }
+
+    pelotita.classList.remove("riéndose", "transformado", "mareado");
+    indicador.innerHTML = "💥";
+    resultadoEl.innerHTML = "¡BOOM!";
+    setGesto("sorpresa");
+    pelotita.classList.add("explotando");
+    crearExplosion();
+
+    setTimeout(function() {
+      pelotita.classList.remove("explotando");
+      pelotita.style.background = "radial-gradient(circle at 35% 30%, " + colorBase1 + ", " + colorBase2 + " 60%, " + colorBase3 + ")";
+      pelotita.style.borderRadius = "50%";
+      pelotita.style.left = "50%";
+      pelotita.style.top = "50%";
+      pelotita.style.transform = "translate(-50%, -50%)";
+      posX = window.innerWidth / 2;
+      posY = window.innerHeight / 2;
+      indicador.innerHTML = "😵‍💫";
+      setGesto("mareado");
+      resultadoEl.innerHTML = "¡Me hiciste explotar!";
+      explotada = false;
+    }, 1900);
   }
 
-  velX = (e.clientX - ultimoX) / Math.max(Date.now() - ultimoTiempo, 1);
-  velY = (e.clientY - ultimoY) / Math.max(Date.now() - ultimoTiempo, 1);
-  ultimoX = e.clientX;
-  ultimoY = e.clientY;
-  ultimoTiempo = Date.now();
-});
+  function lanzarPelotita(vx, vy) {
+    lanzando = true;
+    enTransformacion = false;
+    pelotita.classList.remove("riéndose", "transformado", "mareado");
+    pelotita.style.transition = "background 0.15s ease";
 
-window.addEventListener("pointerup", function(e) {
-  if (!arrastrando) return;
-  arrastrando = false;
-  detenerPresion();
+    velX = vx * 20;
+    velY = vy * 20;
 
-  var dx = e.clientX - inicioX;
-  var dy = e.clientY - inicioY;
+    if (Math.hypot(velX, velY) < 12) {
+      velX = (Math.random() - 0.5) * 34;
+      velY = -22 - Math.random() * 14;
+    }
 
-  if (Math.hypot(dx, dy) > 25) {
-    lanzarPelotita(velX, velY);
+    if (colorInterval) clearInterval(colorInterval);
+    colorInterval = setInterval(function() {
+      var c = coloresArcoiris[Math.floor(Math.random() * coloresArcoiris.length)];
+      pelotita.style.background = c;
+    }, 120);
+
+    indicador.innerHTML = "🌪️";
+    setGesto("sorpresa");
+    resultadoEl.innerHTML = "¡Aaaahhh!";
+
+    function animar() {
+      if (!lanzando || explotada) return;
+
+      posX += velX;
+      posY += velY;
+
+      velX *= 0.985;
+      velY *= 0.985;
+
+      var radio = pelotita.offsetWidth / 2;
+      var minX = Math.min(radio, window.innerWidth / 2);
+      var maxX = Math.max(window.innerWidth - radio, window.innerWidth / 2);
+      var minY = Math.min(radio, window.innerHeight / 2);
+      var maxY = Math.max(window.innerHeight - radio, window.innerHeight / 2);
+
+      var scaleX = 1, scaleY = 1;
+
+      if (posX < minX) { posX = minX; velX = Math.abs(velX) * 0.88; scaleX = 0.78; scaleY = 1.22; }
+      if (posX > maxX) { posX = maxX; velX = -Math.abs(velX) * 0.88; scaleX = 0.78; scaleY = 1.22; }
+      if (posY < minY) { posY = minY; velY = Math.abs(velY) * 0.88; scaleX = 1.22; scaleY = 0.78; }
+      if (posY > maxY) { posY = maxY; velY = -Math.abs(velY) * 0.88; scaleX = 1.22; scaleY = 0.78; }
+
+      pelotita.style.left = posX + "px";
+      pelotita.style.top = posY + "px";
+      pelotita.style.transform = "translate(-50%, -50%) scale(" + scaleX + ", " + scaleY + ")";
+
+      if (Math.hypot(velX, velY) > 1.2) {
+        requestAnimationFrame(animar);
+      } else {
+        lanzando = false;
+        clearInterval(colorInterval);
+        colorInterval = null;
+        pelotita.style.background = "radial-gradient(circle at 35% 30%, " + colorBase1 + ", " + colorBase2 + " 60%, " + colorBase3 + ")";
+        pelotita.style.borderRadius = "50%";
+        pelotita.style.transition = "border-radius 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s ease";
+        pelotita.classList.add("mareado");
+        indicador.innerHTML = "😵‍💫";
+        setGesto("mareado");
+        resultadoEl.innerHTML = "ok ok ya basta lo siento";
+      }
+    }
+
+    requestAnimationFrame(animar);
   }
-});
 
-window.addEventListener("pointercancel", function() {
-  arrastrando = false;
-  detenerPresion();
-});
+  pelotita.addEventListener("pointerdown", function(e) {
+    if (e.target.tagName === "BUTTON" || explotada || lanzando) return;
+
+    arrastrando = true;
+    inicioX = e.clientX;
+    inicioY = e.clientY;
+    ultimoX = e.clientX;
+    ultimoY = e.clientY;
+    ultimoTiempo = Date.now();
+    pressStart = Date.now();
+
+    var rect = pelotita.getBoundingClientRect();
+    posX = rect.left + rect.width / 2;
+    posY = rect.top + rect.height / 2;
+
+    pelotita.classList.remove("riéndose", "transformado", "mareado");
+    setGesto("enojado");
+
+    vibrarInterval = setInterval(function() {
+      var elapsed = Date.now() - pressStart;
+      var intensidad = Math.min(elapsed / 2000, 1) * 14;
+      var rx = (Math.random() - 0.5) * 2 * intensidad;
+      var ry = (Math.random() - 0.5) * 2 * intensidad;
+      var escala = 1 + (elapsed / 2000) * 0.14;
+      pelotita.style.transform = "translate(calc(-50% + " + rx + "px), calc(-50% + " + ry + "px)) scale(" + escala + ")";
+      if (navigator.vibrate && elapsed > 200) {
+        navigator.vibrate(20);
+      }
+    }, 45);
+
+    pressTimer = setTimeout(function() {
+      arrastrando = false;
+      explotarPelotita();
+    }, 2000);
+  });
+
+  window.addEventListener("pointermove", function(e) {
+    if (!arrastrando || explotada || lanzando) return;
+
+    var dx = e.clientX - inicioX;
+    var dy = e.clientY - inicioY;
+
+    if (Math.hypot(dx, dy) > 14) {
+      detenerPresion();
+      posX += e.clientX - ultimoX;
+      posY += e.clientY - ultimoY;
+      pelotita.style.left = posX + "px";
+      pelotita.style.top = posY + "px";
+      pelotita.style.transform = "translate(-50%, -50%)";
+      aplicarPlastilina(dx, dy);
+    }
+
+    velX = (e.clientX - ultimoX) / Math.max(Date.now() - ultimoTiempo, 1);
+    velY = (e.clientY - ultimoY) / Math.max(Date.now() - ultimoTiempo, 1);
+    ultimoX = e.clientX;
+    ultimoY = e.clientY;
+    ultimoTiempo = Date.now();
+  });
+
+  window.addEventListener("pointerup", function(e) {
+    if (!arrastrando) return;
+    arrastrando = false;
+    detenerPresion();
+
+    var dx = e.clientX - inicioX;
+    var dy = e.clientY - inicioY;
+
+    if (Math.hypot(dx, dy) > 25) {
+      lanzarPelotita(velX, velY);
+    } else {
+      setGesto("normal");
+    }
+  });
+
+  window.addEventListener("pointercancel", function() {
+    arrastrando = false;
+    detenerPresion();
+    setGesto("normal");
+  });
 </script>
 </body>
 </html>
