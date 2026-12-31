@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Mi juego 2021</title>
+<title>PELOT 2023</title>
 <style>
 body {
 font-family: Arial, sans-serif;
@@ -83,17 +83,24 @@ animation: mareoPelota 0.5s ease-in-out infinite;
   50% { transform: translate(-50%, -50%) rotate(8deg); }
 }
 
-#risa-indicador {
-font-size: 60px;
-min-height: 70px;
-margin-bottom: 12px;
-pointer-events: none;
+@keyframes parpadeo {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
 }
 
-h1 {
-font-size: 42px;
-margin: 10px 0 22px 0;
-line-height: 1.12;
+#ojitos-svg {
+width: 220px;
+height: 110px;
+margin-bottom: 14px;
+pointer-events: none;
+transform-origin: center;
+animation: parpadeo 4.2s infinite;
+}
+
+#risa-indicador {
+font-size: 54px;
+min-height: 60px;
+margin-bottom: 8px;
 pointer-events: none;
 }
 
@@ -134,7 +141,24 @@ animation: volarParticula 0.9s ease-out forwards;
 <body>
 <div class="contenedor" id="pelotita">
 <div id="risa-indicador"></div>
-<h1>SOLO PARA HOMBRES</h1>
+<svg id="ojitos-svg" viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="42" cy="82" rx="18" ry="10" fill="#ff9eb5" opacity="0.75"/>
+  <ellipse cx="178" cy="82" rx="18" ry="10" fill="#ff9eb5" opacity="0.75"/>
+  <g>
+    <circle cx="66" cy="52" r="34" fill="#1a1a1a"/>
+    <circle cx="66" cy="52" r="30" fill="#0d0d0d"/>
+    <ellipse cx="56" cy="39" rx="12" ry="14" fill="#ffffff" transform="rotate(-18 56 39)"/>
+    <circle cx="79" cy="64" r="7" fill="#ffffff"/>
+    <circle cx="52" cy="63" r="3.5" fill="#ffffff" opacity="0.85"/>
+  </g>
+  <g>
+    <circle cx="154" cy="52" r="34" fill="#1a1a1a"/>
+    <circle cx="154" cy="52" r="30" fill="#0d0d0d"/>
+    <ellipse cx="144" cy="39" rx="12" ry="14" fill="#ffffff" transform="rotate(-18 144 39)"/>
+    <circle cx="167" cy="64" r="7" fill="#ffffff"/>
+    <circle cx="140" cy="63" r="3.5" fill="#ffffff" opacity="0.85"/>
+  </g>
+</svg>
 <button onclick="verificar()">Tocar aquí</button>
 <div id="resultado"></div>
 </div>
