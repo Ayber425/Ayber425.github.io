@@ -498,7 +498,6 @@
   var explotada = false;
   var lanzando = false;
   var modoPlastilina = true;
-  var vibrandoActivamente = false;
   var animFrameLanzar = null;
 
   var posX = window.innerWidth / 2;
@@ -514,16 +513,18 @@
     activo: false
   };
 
-  var arrastrando = false;
+  // Estado de interacción separado: "ninguno" | "hold" | "arrastre"
+  var modoGesto = "ninguno";
+  var pointerIdActivo = null;
   var inicioX = 0;
   var inicioY = 0;
   var ultimoX = 0;
   var ultimoY = 0;
   var ultimoTiempo = 0;
-  var pressTimer = null;
+  var holdStart = 0;
+  var holdDelayTimer = null;
   var vibrarFrame = null;
   var hapticsInterval = null;
-  var pressStart = 0;
   var colorInterval = null;
 
   var colorBase1 = "#ff5252";
@@ -545,7 +546,7 @@
   }
 
   function mostrarAlerta(titulo, mensaje) {
-    pararVibracion();
+    cancelarHoldYVibracion();
     alertaTitulo.textContent = titulo;
     alertaMensaje.textContent = mensaje;
     alertaOverlay.style.display = "flex";
@@ -639,45 +640,35 @@
     }
   }
 
-  // Moldea acumulativamente y se queda donde lo dejaste
   function moldearPlastilinaDelta(dx, dy) {
-    if (!modoPlastilina) return;
     molde.activo = true;
+    molde.estiradoX = Math.max(-95, Math.min(95, molde.estiradoX + dx * 0.4));
+    molde.estiradoY = Math.max(-95, Math.min(95, molde.estiradoY + dy * 0.4));
+    molde.scaleX = Math.max(0.72, Math.min(1.4, molde.scaleX - dy * 0.0018 + dx * 0.0016));
+    molde.scaleY = Math.max(0.72, Math.min(1.4, molde.scaleY + dy * 0.0020 - dx * 0.0014));
 
-    // Estiramiento acumulado (con límite para que siga siendo usable)
-    molde.estiradoX = Math.max(-95, Math.min(95, molde.estiradoX + dx * 0.35));
-    molde.estiradoY = Math.max(-95, Math.min(95, molde.estiradoY + dy * 0.35));
-
-    // Deformación de escala (si jalas abajo, se alarga en Y y se aplasta un poco en X)
-    molde.scaleX = Math.max(0.72, Math.min(1.38, molde.scaleX - dy * 0.0014 + dx * 0.0012));
-    molde.scaleY = Math.max(0.72, Math.min(1.38, molde.scaleY + dy * 0.0016 - dx * 0.0010));
-
-    // Bordes asimétricos tipo plastilina
     if (dy > 0) {
-      molde.bl = Math.min(82, molde.bl + dy * 0.25);
-      molde.br = Math.min(82, molde.br + dy * 0.25);
+      molde.bl = Math.min(82, molde.bl + dy * 0.3);
+      molde.br = Math.min(82, molde.br + dy * 0.3);
     } else if (dy < 0) {
-      molde.tl = Math.min(82, molde.tl + Math.abs(dy) * 0.25);
-      molde.tr = Math.min(82, molde.tr + Math.abs(dy) * 0.25);
+      molde.tl = Math.min(82, molde.tl + Math.abs(dy) * 0.3);
+      molde.tr = Math.min(82, molde.tr + Math.abs(dy) * 0.3);
     }
     if (dx > 0) {
-      molde.tr = Math.min(82, molde.tr + dx * 0.22);
-      molde.br = Math.min(82, molde.br + dx * 0.22);
+      molde.tr = Math.min(82, molde.tr + dx * 0.25);
+      molde.br = Math.min(82, molde.br + dx * 0.25);
     } else if (dx < 0) {
-      molde.tl = Math.min(82, molde.tl + Math.abs(dx) * 0.22);
-      molde.bl = Math.min(82, molde.bl + Math.abs(dx) * 0.22);
+      molde.tl = Math.min(82, molde.tl + Math.abs(dx) * 0.25);
+      molde.bl = Math.min(82, molde.bl + Math.abs(dx) * 0.25);
     }
 
     aplicarMoldeVisual();
   }
 
-  function pararVibracion() {
-    vibrandoActivamente = false;
-    arrastrando = false;
-
-    if (pressTimer) {
-      clearTimeout(pressTimer);
-      pressTimer = null;
+  function cancelarHoldYVibracion() {
+    if (holdDelayTimer) {
+      clearTimeout(holdDelayTimer);
+      holdDelayTimer = null;
     }
     if (vibrarFrame) {
       cancelAnimationFrame(vibrarFrame);
@@ -690,55 +681,52 @@
     if (navigator.vibrate) {
       try { navigator.vibrate(0); } catch (e) {}
     }
-    if (!explotada && !lanzando) {
-      if (molde.activo && modoPlastilina) {
-        aplicarMoldeVisual();
-      } else {
-        pelotita.style.transform = "translate(-50%, -50%)";
-        pelotita.style.borderRadius = "50%";
-      }
-    }
   }
 
-  function iniciarVibracionPresion() {
-    pararVibracion();
+  function iniciarHoldExplosion() {
+    cancelarHoldYVibracion();
     if (explotada || lanzando || hayModalAbierto()) return;
 
-    vibrandoActivamente = true;
-    pressStart = performance.now();
+    // Pequeña espera de 180ms para NO vibrar cuando apenas empiezas a deslizar
+    holdDelayTimer = setTimeout(function() {
+      if (modoGesto !== "hold" || explotada || lanzando || document.hidden) return;
 
-    hapticsInterval = setInterval(function() {
-      if (!vibrandoActivamente || explotada || lanzando || document.hidden) {
-        pararVibracion();
-        return;
-      }
-      if (navigator.vibrate) {
-        try { navigator.vibrate(18); } catch (e) {}
-      }
-    }, 140);
+      holdStart = performance.now();
+      setGesto("enojado");
 
-    function pasoVibracion(ahora) {
-      if (!vibrandoActivamente || explotada || lanzando) return;
-      var elapsed = ahora - pressStart;
-      if (elapsed >= 2000) {
-        explotarPelotita();
-        return;
+      hapticsInterval = setInterval(function() {
+        if (modoGesto !== "hold" || explotada || lanzando || document.hidden) {
+          cancelarHoldYVibracion();
+          return;
+        }
+        if (navigator.vibrate) {
+          try { navigator.vibrate(18); } catch (e) {}
+        }
+      }, 150);
+
+      function pasoVibracion(ahora) {
+        if (modoGesto !== "hold" || explotada || lanzando) return;
+        var elapsed = ahora - holdStart;
+        if (elapsed >= 1800) {
+          explotarPelotita();
+          return;
+        }
+        var intensidad = Math.min(elapsed / 1800, 1) * 11;
+        var rx = (Math.random() - 0.5) * 2 * intensidad;
+        var ry = (Math.random() - 0.5) * 2 * intensidad;
+        var escala = 1 + (elapsed / 1800) * 0.12;
+        pelotita.style.transform =
+          "translate(calc(-50% + " + (molde.estiradoX + rx).toFixed(1) + "px), calc(-50% + " + (molde.estiradoY + ry).toFixed(1) + "px)) " +
+          "scale(" + (molde.scaleX * escala).toFixed(3) + ", " + (molde.scaleY * escala).toFixed(3) + ")";
+        vibrarFrame = requestAnimationFrame(pasoVibracion);
       }
-      var intensidad = Math.min(elapsed / 2000, 1) * 11;
-      var rx = (Math.random() - 0.5) * 2 * intensidad;
-      var ry = (Math.random() - 0.5) * 2 * intensidad;
-      var escala = 1 + (elapsed / 2000) * 0.12;
-      pelotita.style.transform =
-        "translate(calc(-50% + " + (molde.estiradoX + rx).toFixed(1) + "px), calc(-50% + " + (molde.estiradoY + ry).toFixed(1) + "px)) " +
-        "scale(" + (molde.scaleX * escala).toFixed(3) + ", " + (molde.scaleY * escala).toFixed(3) + ")";
+
       vibrarFrame = requestAnimationFrame(pasoVibracion);
-    }
-
-    vibrarFrame = requestAnimationFrame(pasoVibracion);
+    }, 180);
   }
 
   function abrirArmario() {
-    pararVibracion();
+    cancelarHoldYVibracion();
     if (segundosJugados < REQ_ARMARIO) {
       var falta = Math.ceil((REQ_ARMARIO - segundosJugados) / 60);
       setGesto("enojado");
@@ -797,7 +785,7 @@
   ];
 
   function contarAnecdota() {
-    pararVibracion();
+    cancelarHoldYVibracion();
     if (segundosJugados < REQ_ANECDOTAS) {
       var falta = Math.ceil((REQ_ANECDOTAS - segundosJugados) / 60);
       setGesto("enojado");
@@ -836,7 +824,7 @@
   ];
 
   function iniciarTransformacionRandom() {
-    if (enTransformacion || explotada || lanzando || arrastrando || vibrandoActivamente || hayModalAbierto()) return;
+    if (enTransformacion || explotada || lanzando || modoGesto !== "ninguno" || hayModalAbierto()) return;
     enTransformacion = true;
 
     var forma = formasRandom[Math.floor(Math.random() * formasRandom.length)];
@@ -850,7 +838,7 @@
     setGesto(forma.gesto);
 
     setTimeout(function() {
-      if (!explotada && !lanzando && !vibrandoActivamente) {
+      if (!explotada && !lanzando && modoGesto === "ninguno") {
         pelotita.classList.remove("transformado");
         pelotita.style.background = "radial-gradient(circle at 35% 30%, " + colorBase1 + ", " + colorBase2 + " 60%, " + colorBase3 + ")";
         if (molde.activo && modoPlastilina) {
@@ -872,7 +860,8 @@
   }, 5500);
 
   function verificar() {
-    pararVibracion();
+    cancelarHoldYVibracion();
+    modoGesto = "ninguno";
     if (explotada || lanzando) return;
 
     resetearMolde();
@@ -980,7 +969,8 @@
   function explotarPelotita() {
     if (explotada) return;
     explotada = true;
-    pararVibracion();
+    modoGesto = "ninguno";
+    cancelarHoldYVibracion();
     resetearMolde();
 
     if (navigator.vibrate) {
@@ -1011,7 +1001,7 @@
   }
 
   function lanzarPelotita(vx, vy) {
-    pararVibracion();
+    cancelarHoldYVibracion();
     if (animFrameLanzar) cancelAnimationFrame(animFrameLanzar);
 
     lanzando = true;
@@ -1061,7 +1051,8 @@
 
       pelotita.style.left = posX + "px";
       pelotita.style.top = posY + "px";
-      pelotita.style.transform = "translate(-50%, -50%) scale(" + scaleX + ", " + scaleY + ")";
+      pelotita.style.transform =
+        "translate(-50%, -50%) scale(" + (molde.scaleX * scaleX).toFixed(3) + ", " + (molde.scaleY * scaleY).toFixed(3) + ")";
 
       if (Math.hypot(velX, velY) > 1.2) {
         animFrameLanzar = requestAnimationFrame(animar);
@@ -1089,10 +1080,12 @@
     animFrameLanzar = requestAnimationFrame(animar);
   }
 
+  // EVENTOS DE DEDO / MOUSE: separación total entre "hold" (explotar) y "arrastre" (moldear / aventar)
   pelotita.addEventListener("pointerdown", function(e) {
     if (e.target.tagName === "BUTTON" || explotada || lanzando || hayModalAbierto()) return;
 
-    arrastrando = true;
+    pointerIdActivo = e.pointerId;
+    modoGesto = "hold";
     inicioX = e.clientX;
     inicioY = e.clientY;
     ultimoX = e.clientX;
@@ -1104,23 +1097,25 @@
     posY = rect.top + rect.height / 2;
 
     pelotita.classList.remove("riéndose", "transformado", "mareado");
-    setGesto("enojado");
-    iniciarVibracionPresion();
+    iniciarHoldExplosion();
   });
 
   window.addEventListener("pointermove", function(e) {
-    if (!arrastrando || explotada || lanzando) return;
+    if (pointerIdActivo !== e.pointerId || modoGesto === "ninguno" || explotada || lanzando) return;
 
     var dxTotal = e.clientX - inicioX;
     var dyTotal = e.clientY - inicioY;
     var stepX = e.clientX - ultimoX;
     var stepY = e.clientY - ultimoY;
 
-    if (Math.hypot(dxTotal, dyTotal) > 10) {
-      if (vibrandoActivamente) {
-        pararVibracion();
-        arrastrando = true;
-      }
+    // Si el dedo se mueve más de 10px, ya NO es hold: es arrastre (moldear o mover/aventar)
+    if (modoGesto === "hold" && Math.hypot(dxTotal, dyTotal) > 10) {
+      modoGesto = "arrastre";
+      cancelarHoldYVibracion();
+      setGesto("normal");
+    }
+
+    if (modoGesto === "arrastre") {
       if (modoPlastilina) {
         moldearPlastilinaDelta(stepX, stepY);
       } else {
@@ -1142,33 +1137,61 @@
   });
 
   window.addEventListener("pointerup", function(e) {
-    if (!arrastrando && !vibrandoActivamente) return;
-    var fueArrastre = arrastrando;
+    if (pointerIdActivo !== e.pointerId || modoGesto === "ninguno") return;
+
+    var fueArrastre = (modoGesto === "arrastre");
     var dx = e.clientX - inicioX;
     var dy = e.clientY - inicioY;
-    pararVibracion();
+    var rapidez = Math.hypot(velX, velY);
 
-    // En modo plastilina NO se lanza al soltar: se queda moldeada donde la dejaste
-    if (!modoPlastilina && fueArrastre && Math.hypot(dx, dy) > 25) {
-      lanzarPelotita(velX, velY);
+    modoGesto = "ninguno";
+    pointerIdActivo = null;
+    cancelarHoldYVibracion();
+
+    if (fueArrastre) {
+      // Con Moldear ON: solo se lanza si das un empujón rápido; si no, queda moldeada ahí
+      if (modoPlastilina) {
+        if (rapidez > 0.65) {
+          lanzarPelotita(velX, velY);
+        } else {
+          aplicarMoldeVisual();
+          setGesto("normal");
+        }
+      } else {
+        // Con Moldear OFF: siempre que arrastres y sueltes se lanza y rebota
+        if (Math.hypot(dx, dy) > 20) {
+          lanzarPelotita(velX, velY);
+        } else {
+          setGesto("normal");
+        }
+      }
     } else {
+      if (molde.activo && modoPlastilina) {
+        aplicarMoldeVisual();
+      }
       setGesto("normal");
     }
   });
 
   window.addEventListener("pointercancel", function() {
-    pararVibracion();
+    modoGesto = "ninguno";
+    pointerIdActivo = null;
+    cancelarHoldYVibracion();
     setGesto("normal");
   });
 
   window.addEventListener("blur", function() {
-    pararVibracion();
+    modoGesto = "ninguno";
+    pointerIdActivo = null;
+    cancelarHoldYVibracion();
     setGesto("normal");
   });
 
   document.addEventListener("visibilitychange", function() {
     if (document.hidden) {
-      pararVibracion();
+      modoGesto = "ninguno";
+      pointerIdActivo = null;
+      cancelarHoldYVibracion();
       setGesto("normal");
     }
   });
