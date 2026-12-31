@@ -7,6 +7,8 @@ body {
 font-family: Arial, sans-serif;
 text-align: center;
 background-color: blue;
+margin: 0;
+overflow: hidden;
 }
 
 .contenedor {
@@ -14,8 +16,10 @@ position: absolute;
 top: 50%;
 left: 50%;
 transform: translate(-50%, -50%);
-width: 300px;
-height: 300px;
+width: 440px;
+height: 440px;
+max-width: 92vw;
+max-height: 92vw;
 border-radius: 50%;
 background-color: #ff0000;
 color: #ffffff;
@@ -23,13 +27,19 @@ display: flex;
 flex-direction: column;
 align-items: center;
 justify-content: center;
-padding: 20px;
+padding: 32px;
 box-sizing: border-box;
-transition: transform 0.15s ease;
+transition: transform 0.25s ease, border-radius 0.5s ease, background-color 0.5s ease;
 }
 
 .contenedor.riéndose {
 animation: risaPelotita 0.35s ease-in-out infinite;
+}
+
+.contenedor.transformado {
+animation: latidoTransformado 0.7s ease-in-out infinite;
+border-radius: 28px;
+background-color: #c2185b;
 }
 
 @keyframes risaPelotita {
@@ -39,16 +49,40 @@ animation: risaPelotita 0.35s ease-in-out infinite;
   75% { transform: translate(-50%, -53%) scale(1.05) rotate(-3deg); }
 }
 
+@keyframes latidoTransformado {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
 #risa-indicador {
-font-size: 28px;
-min-height: 34px;
-margin-bottom: 6px;
+font-size: 46px;
+min-height: 54px;
+margin-bottom: 10px;
+}
+
+h1 {
+font-size: 32px;
+margin: 8px 0 18px 0;
+line-height: 1.15;
+}
+
+button {
+font-size: 22px;
+font-weight: bold;
+padding: 12px 26px;
+border: none;
+border-radius: 12px;
+background-color: #ffffff;
+color: #ff0000;
+cursor: pointer;
 }
 
 #resultado {
-font-size: 22px;
+font-size: 30px;
 font-weight: bold;
-margin-top: 16px;
+margin-top: 22px;
+line-height: 1.25;
+min-height: 40px;
 }
 </style>
 </head>
@@ -61,12 +95,60 @@ margin-top: 16px;
 </div>
 
 <script>
+var enTransformacion = false;
+var formasRandom = [
+  { emoji: "❤️", texto: "¡Se convirtió en un corazón!", color: "#e91e63", radio: "35%" },
+  { emoji: "💘", texto: "Modo romántico activado", color: "#d81b60", radio: "45% 45% 15% 15%" },
+  { emoji: "⚽", texto: "Modo fútbol de machos", color: "#1b5e20", radio: "50%" },
+  { emoji: "🍺", texto: "Una helada entre patas", color: "#ef6c00", radio: "18px" },
+  { emoji: "💪", texto: "Pura fuerza y gimnasio", color: "#37474f", radio: "24px" },
+  { emoji: "🌹", texto: "Un detalle de amor", color: "#880e4f", radio: "40% 10% 40% 10%" },
+  { emoji: "🏍️", texto: "Ruta en moto con los panas", color: "#263238", radio: "14px" },
+  { emoji: "💋", texto: "Mucho amor en el aire", color: "#ad1457", radio: "50%" }
+];
+
+function iniciarTransformacionRandom() {
+  if (enTransformacion) return;
+  enTransformacion = true;
+
+  var pelotita = document.getElementById("pelotita");
+  var indicador = document.getElementById("risa-indicador");
+  var resultadoEl = document.getElementById("resultado");
+
+  var forma = formasRandom[Math.floor(Math.random() * formasRandom.length)];
+
+  pelotita.classList.remove("riéndose");
+  pelotita.classList.add("transformado");
+  pelotita.style.backgroundColor = forma.color;
+  pelotita.style.borderRadius = forma.radio;
+  indicador.innerHTML = forma.emoji;
+  resultadoEl.innerHTML = forma.texto;
+
+  setTimeout(function() {
+    pelotita.classList.remove("transformado");
+    pelotita.style.backgroundColor = "";
+    pelotita.style.borderRadius = "";
+    indicador.innerHTML = "";
+    enTransformacion = false;
+  }, 2600);
+}
+
+setInterval(function() {
+  if (Math.random() < 0.35) {
+    iniciarTransformacionRandom();
+  }
+}, 5000);
+
 function verificar() {
 var pelotita = document.getElementById("pelotita");
 var indicador = document.getElementById("risa-indicador");
 var resultadoEl = document.getElementById("resultado");
 
 pelotita.classList.remove("riéndose");
+pelotita.classList.remove("transformado");
+pelotita.style.backgroundColor = "";
+pelotita.style.borderRadius = "";
+enTransformacion = false;
 indicador.innerHTML = "";
 resultadoEl.innerHTML = "Cargando...";
 
@@ -77,7 +159,12 @@ var opciones = [
   { texto: "Eres mujer", reir: false },
   { texto: "¿Eres lesbiana?", reir: true },
   { texto: "Acéptalo, eres lesbiana", reir: true },
-  { texto: "Ya sabías que eras gay, acéptalo", reir: true }
+  { texto: "Ya sabías que eras gay, acéptalo", reir: true },
+  { texto: "A de seguro no te bañas", reir: true },
+  { texto: "ya vete por qué sugues jugando?", reir: false },
+  { texto: "Eres bisexual", reir: true },
+  { texto: "sigue jugando ya casi entro al sistema", reir: true },
+  { texto: "me aburro", reir: false }
 ];
 
 var elegido = opciones[Math.floor(Math.random() * opciones.length)];
